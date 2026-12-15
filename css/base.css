@@ -116,10 +116,12 @@ main{
   gap:4px;
   border-bottom: 1px solid var(--gray-200);
   margin-bottom: 24px;
+  flex-wrap:wrap;             /* em telas estreitas as abas quebram de linha */
 }
 
 .tab-link{
   display:block;
+  white-space:nowrap;
   text-decoration:none;
   font-family: var(--font-ui);
   font-size: 14px;

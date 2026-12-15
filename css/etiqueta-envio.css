@@ -1,0 +1,62 @@
+/* ============================================================
+   etiqueta-envio.css — somente a tela "Etiqueta de Envio"
+   (campos extras do formulário, etiqueta em tamanho real e impressão)
+   ============================================================ */
+
+/* ---------- Formulário ---------- */
+.field select{
+  width:100%; padding:10px 12px; border:1px solid var(--gray-200); border-radius:8px;
+  font-size:14px; font-family:var(--font-ui); color:var(--gray-900); background:var(--gray-100);
+}
+.field select:focus{ outline:none; border-color:var(--red-soft); background:var(--paper); }
+
+.etq-sep{ height:1px; background:var(--gray-200); margin:4px 0 18px; }
+
+.etq-custom{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.etq-custom[hidden]{ display:none; }
+
+.etq-opt{ margin-bottom:16px; }
+.etq-opt label{ display:flex; justify-content:space-between; font-size:12.5px; font-weight:600; color:var(--gray-900); margin-bottom:6px; }
+.etq-opt output{ color:var(--gray-600); font-weight:600; }
+.etq-opt input[type=range]{ width:100%; accent-color:var(--red); }
+.etq-opt .field__hint{ font-size:11.5px; color:var(--gray-400); margin:6px 0 0; }
+
+.etq-check{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--gray-900); cursor:pointer; }
+.etq-check input{ width:16px; height:16px; accent-color:var(--red); }
+
+/* ---------- Pré-visualização ---------- */
+.preview-shell--etq{ display:block; padding:16px; overflow:hidden; }
+#etq-scale-outer{ position:relative; margin:0 auto; overflow:hidden; }
+.etq-size-caption{ font-size:12px; color:var(--gray-400); margin:10px 0 0; text-align:center; }
+
+/* ---------- Etiqueta (tamanho real: width/height em cm vêm do JS) ---------- */
+.etq-label{
+  background:#fff; color:#000; box-sizing:border-box;
+  display:flex; align-items:center; justify-content:center;
+  transform-origin: top left; overflow:hidden;
+}
+.etq-label.com-borda{ border:1px dashed #000; }
+.etq-text{
+  text-align:center; font-weight:bold; text-transform:uppercase;
+  font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  line-height:1.3; white-space:nowrap;
+}
+.etq-text div{ white-space:nowrap; }
+.etq-text.wrap, .etq-text.wrap div{ white-space:normal; }   /* nomes compridos quebram em 2 linhas */
+
+/* ---------- Impressão: só a etiqueta, no canto da folha A4 ---------- */
+/* margin:0 tira data, título, link e nº da página que o navegador imprimiria;
+   a margem de 1 cm vem do padding do <main>. O size (retrato/paisagem) é injetado pelo JS. */
+@page{ margin:0; }
+@media print{
+  html, body{ background:#fff !important; min-height:0; }
+  .app-header, .tabs, .toast, .actions, .footnote, .etq-size-caption,
+  .panel > h2, .panel__hint, .tab-grid > .panel:first-child{ display:none !important; }
+  main{ max-width:none; margin:0; padding:1cm; }
+  .tab-grid{ display:block; }
+  .tab-grid > .panel:last-child{ border:none; padding:0; border-radius:0; box-shadow:none; }
+  .preview-shell--etq{ border:none; padding:0; background:none; overflow:visible; }
+  #etq-scale-outer{ width:auto !important; height:auto !important; margin:0; overflow:visible; }
+  .etq-label{ transform:none !important; }
+  *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
