@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controle de Saída de Equipamentos — Refrigerantes do Triângulo</title>
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/controle-saida.css">
+</head>
+<body>
+
+  <!-- ============ Header component ============ -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="app-header__mark" aria-hidden="true"></div>
+      <div>
+        <h1>Central de Materiais Internos</h1>
+        <p>Assinaturas de e-mail e comunicados, prontos em segundos.</p>
+      </div>
+      <span class="app-header__badge">Refrigerantes do Triângulo</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ Navegação entre telas ============ -->
+    <nav class="tabs" aria-label="Telas">
+      <a class="tab-link" href="index.html">Assinatura de E-mail</a>
+      <a class="tab-link" href="comunicado.html">Comunicado</a>
+      <a class="tab-link" href="foto-whatsapp.html">Foto do WhatsApp</a>
+      <a class="tab-link active" href="controle-saida.html" aria-current="page">Saída de Equipamentos</a>
+    </nav>
+
+    <div class="tab-grid">
+    <!-- ============ SaidaForm component ============ -->
+    <section class="panel" aria-labelledby="saida-form-title">
+      <h2 id="saida-form-title">Dados da saída</h2>
+      <p class="panel__hint">Os dados ficam só no seu navegador — nada é enviado a nenhum servidor.</p>
+
+      <form id="saida-form" novalidate>
+        <div class="field">
+          <label for="input-saida-nome">Nome do funcionário <span class="req">*</span></label>
+          <input id="input-saida-nome" type="text" autocomplete="name" placeholder="Ex.: Maycon Fernandes de Oliveira" maxlength="70" value="Maycon Fernandes de Oliveira">
+          <div class="field__error" id="error-saida-nome">Informe o nome do funcionário.</div>
+        </div>
+
+        <div class="field">
+          <label for="input-saida-data">Data da saída <span class="req">*</span></label>
+          <input id="input-saida-data" type="date">
+          <div class="field__error" id="error-saida-data">Informe a data.</div>
+        </div>
+
+        <div class="field">
+          <label for="input-saida-servico">Serviço a executar <span class="req">*</span></label>
+          <input id="input-saida-servico" type="text" placeholder="Ex.: CPU para Rio Verde" maxlength="90">
+          <div class="field__error" id="error-saida-servico">Informe o serviço no qual o equipamento será utilizado.</div>
+        </div>
+
+        <div class="field">
+          <label>Equipamentos / Ferramentas <span class="req">*</span></label>
+          <div id="itens-list" class="itens-list"></div>
+          <div class="field__error" id="error-saida-itens">Informe pelo menos um equipamento.</div>
+          <button type="button" class="btn btn-secondary btn-add" id="btn-add-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Adicionar item
+          </button>
+          <p class="field__hint" id="itens-hint"></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ SaidaPreview + SaidaGenerator components ============ -->
+    <section class="panel" aria-labelledby="saida-preview-title">
+      <h2 id="saida-preview-title">Pré-visualização</h2>
+      <p class="panel__hint">Atualizada automaticamente enquanto você digita.</p>
+
+      <div class="preview-shell preview-shell--saida">
+        <div id="doc-scale-outer">
+        <div id="doc-frame" class="doc">
+          <div class="doc-head">
+            <div class="doc-head__logo"><img src="img/logo-guarana-mineiro.png" alt="Guaraná Mineiro"></div>
+            <div class="doc-head__title">CONTROLE DE SAÍDA DE EQUIPAMENTOS/FERRAMENTAS<br>USO EXTERNO</div>
+          </div>
+
+          <p class="doc-decl">Eu <strong id="doc-nome">NOME DO FUNCIONÁRIO</strong>, declaro, através deste instrumento, a retirada dos equipamentos/ferramentas, abaixo relacionados, para utilização durante o período de <span id="doc-data">DD/MM/AAAA</span> para execução de serviço: <strong id="doc-servico">SERVIÇO</strong></p>
+
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th class="c-item">Item</th>
+                <th class="c-equip">Equipamento/Ferramenta</th>
+                <th class="c-qtd">Quant.</th>
+                <th class="c-saida">Visto saída (portaria)</th>
+                <th class="c-dev">Visto devolução (portaria)</th>
+              </tr>
+            </thead>
+            <tbody id="doc-itens"></tbody>
+          </table>
+
+          <div class="doc-foot">
+            <p class="doc-compromisso">Comprometo zelar pela conservação dos mesmos e devolvê-los nas mesmas condições em que foram retirados.</p>
+            <p class="doc-local" id="doc-local">Uberlândia, DD de Mês de AAAA</p>
+
+            <p class="doc-sign doc-sign--chefia"><span>Autorizado por: <i class="line line--chefia"></i></span><small>Assinatura da chefia</small></p>
+            <p class="doc-sign">Assinatura do funcionário: (saída) <i class="line line--func"></i></p>
+            <p class="doc-sign">Assinatura da portaria: (saída) <i class="line line--func"></i></p>
+            <p class="doc-sign doc-sign--dev">Assinatura do funcionário: (devolução) <i class="line line--dev"></i> Data: ____/____/____</p>
+            <p class="doc-sign doc-sign--dev">Assinatura da portaria: (devolução)<i class="line line--dev"></i> Data: ____/____/____</p>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btn-imprimir">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Imprimir documento
+        </button>
+      </div>
+
+      <p class="footnote">Na janela de impressão, escolha papel A4, orientação retrato e margens “Padrão” ou “Nenhuma”. Para guardar em PDF, selecione “Salvar como PDF” como impressora.</p>
+    </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="toast-text"></span>
+  </div>
+
+  <script src="js/assets.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/controle-saida.js"></script>
+</body>
+</html>

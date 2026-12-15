@@ -1,0 +1,88 @@
+/* ============================================================
+   controle-saida.css — somente a tela "Saída de Equipamentos"
+   (lista de itens do formulário + documento A4 e regras de impressão)
+   ============================================================ */
+
+/* ---------- Formulário: lista de itens ---------- */
+.itens-list{ display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
+
+.item-row{ display:grid; grid-template-columns: 26px 1fr 64px 32px; gap:8px; align-items:center; }
+.item-row__n{ font-size:12px; font-weight:600; color: var(--gray-400); text-align:center; }
+.item-row input{
+  width:100%; padding:9px 10px; border:1px solid var(--gray-200); border-radius:8px;
+  font-size:14px; font-family:var(--font-ui); color:var(--gray-900); background:var(--gray-100);
+}
+.item-row input:focus{ outline:none; border-color:var(--red-soft); background:var(--paper); }
+.item-row input.qtd{ text-align:center; }
+.item-row__del{
+  appearance:none; border:1px solid transparent; background:none; cursor:pointer;
+  width:32px; height:32px; border-radius:6px; color:var(--gray-400);
+  display:flex; align-items:center; justify-content:center;
+}
+.item-row__del:hover{ color:var(--red); border-color:var(--gray-200); background:var(--paper); }
+.item-row__del svg{ width:15px; height:15px; }
+.btn-add{ padding:8px 14px; }
+.field__hint{ font-size:11.5px; color:var(--gray-400); margin:8px 0 0; line-height:1.5; }
+.field__hint.warn{ color:var(--red); }
+
+/* ---------- Pré-visualização: escala do documento ---------- */
+.preview-shell--saida{ display:block; padding:16px; overflow:hidden; }
+#doc-scale-outer{ width:100%; position:relative; overflow:hidden; }
+
+/* ---------- Documento (largura de 19 cm = A4 com margem de 1 cm) ---------- */
+.doc{
+  width:718px; background:#fff; color:#000;
+  font-family: Arial, Helvetica, sans-serif; font-size:14.67px; line-height:1.3;
+  border:1px solid #000; transform-origin: top left;
+}
+.doc :where(p){ margin:0; }
+
+.doc-head{ display:flex; border-bottom:1px solid #000; }
+.doc-head__logo{ width:96px; padding:6px; border-right:1px solid #000; display:flex; align-items:center; justify-content:center; }
+.doc-head__logo img{ width:82px; height:auto; display:block; }
+.doc-head__title{ flex:1; display:flex; align-items:center; justify-content:center; text-align:center; font-weight:bold; font-size:16px; line-height:1.25; padding:6px; }
+
+.doc-decl{ padding:10px 4px 6px; text-align:justify; border-bottom:1px solid #000; line-height:1.6; }
+
+.doc-table{ width:100%; border-collapse:collapse; table-layout:fixed; }
+.doc-table th, .doc-table td{ border:1px solid #000; padding:0 4px; height:24px; text-align:center; font-weight:normal; }
+.doc-table thead th{ font-weight:bold; height:38px; line-height:1.1; }
+.doc-table tr > :first-child{ border-left:none; }
+.doc-table tr > :last-child{ border-right:none; }
+.doc-table thead tr:first-child th{ border-top:none; }
+.doc-table .c-item{ width:56px; }
+.doc-table .c-qtd{ width:66px; }
+.doc-table .c-saida{ width:113px; }
+.doc-table .c-dev{ width:133px; }
+.doc-table td.t-left{ text-align:left; padding-left:8px; }
+
+.doc-foot{ border-top:1px solid #000; padding:14px 4px 6px; }
+.doc-compromisso{ text-align:justify; margin-bottom:22px; }
+.doc-local{ margin-bottom:30px; }
+.doc-sign{ margin:0 0 15px; white-space:nowrap; }
+.doc-sign .line{ display:inline-block; border-bottom:1px solid #000; height:1em; vertical-align:baseline; }
+.line--chefia{ width:356px; }
+.line--func{ width:300px; }
+.line--dev{ width:222px; margin-right:4px; }
+.doc-sign--chefia{ margin-bottom:26px; }
+.doc-sign--chefia span{ display:block; }
+.doc-sign--chefia small{ display:block; font-size:inherit; margin-left:114px; }
+.doc-sign--dev{ margin-bottom:6px; }
+
+/* ---------- Impressão: só o documento, em A4 ---------- */
+/* margin:0 faz o navegador não imprimir data, título, link e nº da página.
+   A margem de 1 cm é dada pelo padding do conteúdo (abaixo). */
+@page{ size:A4 portrait; margin:0; }
+@media print{
+  html, body{ background:#fff !important; min-height:0; }
+  .app-header, .tabs, .toast, .actions, .footnote, .panel > h2, .panel__hint,
+  .tab-grid > .panel:first-child{ display:none !important; }
+  main{ max-width:none; margin:0; padding:1cm; }
+  .tab-grid{ display:block; }
+  .tab-grid > .panel:last-child{ border:none; padding:0; border-radius:0; }
+  .preview-shell--saida{ border:none; padding:0; background:none; overflow:visible; }
+  #doc-scale-outer{ height:auto !important; overflow:visible; }
+  .doc{ transform:none !important; margin:0; }
+  .doc-table tr{ break-inside:avoid; }
+  *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
