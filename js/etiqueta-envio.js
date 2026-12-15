@@ -107,7 +107,7 @@
 
     if (aviso) linhas.push(upper(aviso));
     linhas.push('PARA: ' + (para ? upper(para) : 'NOME DO DESTINATÁRIO'));
-    if (cidade) linhas.push(upper(cidade));
+    linhas.push(cidade ? upper(cidade) : 'CIDADE / UNIDADE');
     linhas.push('DE: ' + (de ? upper(de) : 'REMETENTE'));
     return linhas;
   }
@@ -196,11 +196,13 @@
   /* ============ Validação e impressão ============ */
   function validar(){
     var paraOk = elPara.value.trim().length >= 2;
+    var cidadeOk = elCidade.value.trim().length >= 2;
     var deOk = elDe.value.trim().length >= 2;
     setFieldState(elPara, document.getElementById('error-etq-para'), paraOk);
+    setFieldState(elCidade, document.getElementById('error-etq-cidade'), cidadeOk);
     setFieldState(elDe, document.getElementById('error-etq-de'), deOk);
     var tam = lerTamanho();
-    return paraOk && deOk && tam.ok;
+    return paraOk && cidadeOk && deOk && tam.ok;
   }
 
   var tituloOriginal = document.title;
@@ -227,10 +229,10 @@
     });
   }
   aoDigitar(elPara, 'error-etq-para');
+  aoDigitar(elCidade, 'error-etq-cidade');
   aoDigitar(elDe, 'error-etq-de');
   elDe.addEventListener('input', function(){ salvarDe(elDe.value); });
   elAviso.addEventListener('input', render);
-  elCidade.addEventListener('input', render);
 
   elTamanho.addEventListener('change', function(){
     var custom = elTamanho.value === 'custom';

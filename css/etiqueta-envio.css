@@ -1,62 +1,156 @@
-/* ============================================================
-   etiqueta-envio.css — somente a tela "Etiqueta de Envio"
-   (campos extras do formulário, etiqueta em tamanho real e impressão)
-   ============================================================ */
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etiqueta de Envio — Refrigerantes do Triângulo</title>
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/etiqueta-envio.css">
+<!-- O tamanho da folha de impressão (retrato/paisagem) é definido por js/etiqueta-envio.js -->
+<style id="page-style"></style>
+</head>
+<body>
 
-/* ---------- Formulário ---------- */
-.field select{
-  width:100%; padding:10px 12px; border:1px solid var(--gray-200); border-radius:8px;
-  font-size:14px; font-family:var(--font-ui); color:var(--gray-900); background:var(--gray-100);
-}
-.field select:focus{ outline:none; border-color:var(--red-soft); background:var(--paper); }
+  <!-- ============ Header component ============ -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="app-header__mark" aria-hidden="true"></div>
+      <div>
+        <h1>Central de Materiais Internos</h1>
+        <p>Assinaturas de e-mail e comunicados, prontos em segundos.</p>
+      </div>
+      <span class="app-header__badge">Refrigerantes do Triângulo</span>
+    </div>
+  </header>
 
-.etq-sep{ height:1px; background:var(--gray-200); margin:4px 0 18px; }
+  <main>
+    <!-- ============ Navegação entre telas ============ -->
+    <nav class="tabs" aria-label="Telas">
+      <a class="tab-link" href="index.html">Assinatura de E-mail</a>
+      <a class="tab-link" href="comunicado.html">Comunicado</a>
+      <a class="tab-link" href="foto-whatsapp.html">Foto do WhatsApp</a>
+      <a class="tab-link" href="controle-saida.html">Saída de Equipamentos</a>
+      <a class="tab-link active" href="etiqueta-envio.html" aria-current="page">Etiqueta de Envio</a>
+    </nav>
 
-.etq-custom{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.etq-custom[hidden]{ display:none; }
+    <div class="tab-grid">
+    <!-- ============ EtiquetaForm component ============ -->
+    <section class="panel" aria-labelledby="etq-form-title">
+      <h2 id="etq-form-title">Dados da etiqueta</h2>
+      <p class="panel__hint">Os dados ficam só no seu navegador — nada é enviado a nenhum servidor.</p>
 
-.etq-opt{ margin-bottom:16px; }
-.etq-opt label{ display:flex; justify-content:space-between; font-size:12.5px; font-weight:600; color:var(--gray-900); margin-bottom:6px; }
-.etq-opt output{ color:var(--gray-600); font-weight:600; }
-.etq-opt input[type=range]{ width:100%; accent-color:var(--red); }
-.etq-opt .field__hint{ font-size:11.5px; color:var(--gray-400); margin:6px 0 0; }
+      <form id="etq-form" novalidate>
+        <div class="field">
+          <label for="input-etq-aviso">Aviso (opcional)</label>
+          <input id="input-etq-aviso" type="text" list="lista-avisos" placeholder="Ex.: Cuidado frágil" maxlength="40" value="Cuidado frágil" autocomplete="off">
+          <datalist id="lista-avisos">
+            <option value="Cuidado frágil"></option>
+            <option value="Não empilhar"></option>
+            <option value="Este lado para cima"></option>
+            <option value="Mantenha seco"></option>
+            <option value="Equipamento de TI"></option>
+          </datalist>
+        </div>
 
-.etq-check{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--gray-900); cursor:pointer; }
-.etq-check input{ width:16px; height:16px; accent-color:var(--red); }
+        <div class="field">
+          <label for="input-etq-para">Para (destinatário) <span class="req">*</span></label>
+          <input id="input-etq-para" type="text" placeholder="Ex.: Leissa Carolina" maxlength="50" autocomplete="off">
+          <div class="field__error" id="error-etq-para">Informe o destinatário.</div>
+        </div>
 
-/* ---------- Pré-visualização ---------- */
-.preview-shell--etq{ display:block; padding:16px; overflow:hidden; }
-#etq-scale-outer{ position:relative; margin:0 auto; overflow:hidden; }
-.etq-size-caption{ font-size:12px; color:var(--gray-400); margin:10px 0 0; text-align:center; }
+        <div class="field">
+          <label for="input-etq-cidade">Cidade / unidade <span class="req">*</span></label>
+          <input id="input-etq-cidade" type="text" placeholder="Ex.: Rio Verde" maxlength="50" autocomplete="off">
+          <div class="field__error" id="error-etq-cidade">Informe a cidade ou unidade de destino.</div>
+        </div>
 
-/* ---------- Etiqueta (tamanho real: width/height em cm vêm do JS) ---------- */
-.etq-label{
-  background:#fff; color:#000; box-sizing:border-box;
-  display:flex; align-items:center; justify-content:center;
-  transform-origin: top left; overflow:hidden;
-}
-.etq-label.com-borda{ border:1px dashed #000; }
-.etq-text{
-  text-align:center; font-weight:bold; text-transform:uppercase;
-  font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
-  line-height:1.3; white-space:nowrap;
-}
-.etq-text div{ white-space:nowrap; }
-.etq-text.wrap, .etq-text.wrap div{ white-space:normal; }   /* nomes compridos quebram em 2 linhas */
+        <div class="field">
+          <label for="input-etq-de">De (remetente) <span class="req">*</span></label>
+          <input id="input-etq-de" type="text" placeholder="Ex.: Maycon TI" maxlength="50" value="Maycon TI" autocomplete="off">
+          <div class="field__error" id="error-etq-de">Informe o remetente.</div>
+        </div>
 
-/* ---------- Impressão: só a etiqueta, no canto da folha A4 ---------- */
-/* margin:0 tira data, título, link e nº da página que o navegador imprimiria;
-   a margem de 1 cm vem do padding do <main>. O size (retrato/paisagem) é injetado pelo JS. */
-@page{ margin:0; }
-@media print{
-  html, body{ background:#fff !important; min-height:0; }
-  .app-header, .tabs, .toast, .actions, .footnote, .etq-size-caption,
-  .panel > h2, .panel__hint, .tab-grid > .panel:first-child{ display:none !important; }
-  main{ max-width:none; margin:0; padding:1cm; }
-  .tab-grid{ display:block; }
-  .tab-grid > .panel:last-child{ border:none; padding:0; border-radius:0; box-shadow:none; }
-  .preview-shell--etq{ border:none; padding:0; background:none; overflow:visible; }
-  #etq-scale-outer{ width:auto !important; height:auto !important; margin:0; overflow:visible; }
-  .etq-label{ transform:none !important; }
-  *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-}
+        <div class="etq-sep"></div>
+
+        <div class="field">
+          <label for="select-etq-tamanho">Tamanho da etiqueta</label>
+          <select id="select-etq-tamanho">
+            <option value="grande">Grande — caixa grande (folha A4 inteira)</option>
+            <option value="media">Média — meia folha A4 (19 × 13,5 cm)</option>
+            <option value="pequena">Pequena — caixa de celular (10 × 7 cm)</option>
+            <option value="custom">Personalizado…</option>
+          </select>
+        </div>
+
+        <div class="etq-custom" id="etq-custom" hidden>
+          <div class="field">
+            <label for="input-etq-w">Largura (cm)</label>
+            <input id="input-etq-w" type="text" inputmode="decimal" value="12">
+          </div>
+          <div class="field">
+            <label for="input-etq-h">Altura (cm)</label>
+            <input id="input-etq-h" type="text" inputmode="decimal" value="8">
+          </div>
+        </div>
+        <div class="field__error" id="error-etq-tamanho"></div>
+
+        <div class="field" id="field-orientacao">
+          <label for="select-etq-orientacao">Orientação</label>
+          <select id="select-etq-orientacao">
+            <option value="paisagem">Paisagem (deitada)</option>
+            <option value="retrato">Retrato (em pé)</option>
+          </select>
+        </div>
+
+        <div class="etq-opt">
+          <label for="range-etq-fonte">Tamanho do texto <output id="out-etq-fonte">100%</output></label>
+          <input id="range-etq-fonte" type="range" min="40" max="100" step="5" value="100">
+          <p class="field__hint">100% = o maior tamanho em que o texto cabe na etiqueta.</p>
+        </div>
+
+        <label class="etq-check">
+          <input id="check-etq-borda" type="checkbox">
+          <span>Borda tracejada para recortar</span>
+        </label>
+      </form>
+    </section>
+
+    <!-- ============ EtiquetaPreview + EtiquetaGenerator components ============ -->
+    <section class="panel" aria-labelledby="etq-preview-title">
+      <h2 id="etq-preview-title">Pré-visualização</h2>
+      <p class="panel__hint">Atualizada automaticamente enquanto você digita.</p>
+
+      <div class="preview-shell preview-shell--etq">
+        <div id="etq-scale-outer">
+          <div id="etq-label" class="etq-label" aria-label="Etiqueta de envio">
+            <div id="etq-text" class="etq-text"></div>
+          </div>
+        </div>
+      </div>
+      <p class="etq-size-caption" id="etq-size-caption"></p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btn-etq-imprimir">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Imprimir etiqueta
+        </button>
+      </div>
+
+      <p class="footnote">A etiqueta sai no canto superior da folha A4, com margem de 1 cm. Na janela de impressão, escolha papel A4 e escala 100% (“Tamanho real”). Se aparecerem cabeçalho e rodapé do navegador, desmarque “Cabeçalhos e rodapés”.</p>
+    </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="toast-text"></span>
+  </div>
+
+  <script src="js/assets.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/etiqueta-envio.js"></script>
+</body>
+</html>
