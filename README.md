@@ -1,6 +1,6 @@
 # Central de Materiais Internos
 
-Ferramenta interna da **Refrigerantes do Triângulo** para gerar materiais padronizados em segundos: assinatura de e-mail, comunicados, foto de perfil do WhatsApp e o controle de saída de equipamentos.
+Ferramenta interna da **Refrigerantes do Triângulo** para gerar materiais padronizados em segundos: assinatura de e-mail, comunicados, foto de perfil do WhatsApp, controle de saída de equipamentos e etiqueta de envio para as unidades.
 
 É um site **estático** (HTML, CSS e JavaScript puro). Não precisa de instalação, servidor nem banco de dados: basta abrir o `index.html` no navegador com duplo clique.
 
@@ -12,13 +12,21 @@ Ferramenta interna da **Refrigerantes do Triângulo** para gerar materiais padro
 |---|---|---|---|
 | Assinatura de E-mail | `index.html` | Preenche nome, setor/cargo, WhatsApp e e-mail e monta a assinatura com o logo da empresa. | Imagem PNG (533×133 px de proporção) para usar no Outlook |
 | Comunicado | `comunicado.html` | Cabeçalho (ex.: AVISO), título, corpo do texto com negrito, vermelho, centralização e listas, e departamento. | Imagem PNG |
-| Foto do WhatsApp | `foto-whatsapp.html` | Enquadra uma foto (arrastar e zoom) dentro do template circular da empresa. | Imagem PNG quadrada de 1080×1080 px |
+| Foto do WhatsApp | `foto-whatsapp.html` | Dois modos: **Foto de pessoa** (enquadra uma foto, com arrastar e zoom, dentro do template circular da empresa) e **Só texto (setor)** (foto para WhatsApp geral de setores: fundo amarelo, círculo vermelho, texto e logo). | Imagem PNG quadrada de 1080×1080 px |
 | Saída de Equipamentos | `controle-saida.html` | Preenche nome, data, serviço e lista de equipamentos e gera o *Controle de Saída de Equipamentos/Ferramentas – Uso Externo*. | Documento A4 pronto para **imprimir** ou salvar em PDF |
+| Etiqueta de Envio | `etiqueta-envio.html` | Monta a etiqueta para caixas enviadas a outras unidades (aviso, PARA, cidade e DE) em tamanho grande, médio, pequeno ou personalizado. O texto se ajusta sozinho ao tamanho. | Etiqueta em tamanho real para **imprimir** ou salvar em PDF |
 
 ### Dicas de uso
 
 - **Assinatura no Outlook:** em Arquivo → Opções → E-mail → Assinaturas, insira a imagem baixada e redimensione para 533×133 px.
 - **Foto do WhatsApp:** abra seu perfil, toque na foto e escolha a imagem baixada na galeria.
+  - No modo **Só texto (setor)**, digite o nome do setor (ex.: "Processos"). O texto sai em maiúsculas, em negrito e centralizado, e nomes compridos quebram em até 3 linhas.
+- **Etiqueta de envio:**
+  - O remetente ("De") fica salvo no navegador; o aviso é opcional (há sugestões como "Cuidado frágil").
+  - Tamanhos: **Grande** (folha A4 inteira, para caixa grande), **Média** (meia folha, 19 × 13,5 cm), **Pequena** (10 × 7 cm, caixa de celular) ou **Personalizado** (largura e altura em cm, até 27,7 × 19 cm).
+  - A etiqueta sai no canto superior da folha A4, com 1 cm de margem. Nos tamanhos menores, use a borda tracejada para recortar.
+  - O controle "Tamanho do texto" reduz a letra se quiser mais espaço em volta. Nomes muito compridos quebram em duas linhas automaticamente.
+  - Na impressão, escolha papel A4 e escala 100% ("Tamanho real").
 - **Saída de equipamentos:**
   - O nome do funcionário fica salvo no navegador; a data já vem com o dia de hoje.
   - A tabela tem no mínimo 9 linhas e aceita até 20 itens (para caber em uma página A4).
@@ -27,7 +35,7 @@ Ferramenta interna da **Refrigerantes do Triângulo** para gerar materiais padro
 ## Requisitos
 
 - Navegador atual (Chrome, Edge ou Firefox).
-- **Internet** nas telas de Assinatura e Comunicado: elas carregam a biblioteca [html2canvas](https://html2canvas.hertzen.com/) por CDN (com um segundo CDN de reserva) para gerar a imagem. As telas de Foto do WhatsApp e Saída de Equipamentos funcionam sem internet.
+- **Internet** nas telas de Assinatura e Comunicado: elas carregam a biblioteca [html2canvas](https://html2canvas.hertzen.com/) por CDN (com um segundo CDN de reserva) para gerar a imagem. As telas de Foto do WhatsApp, Saída de Equipamentos e Etiqueta de Envio funcionam sem internet.
 
 ## Estrutura do projeto
 
@@ -36,19 +44,22 @@ index.html            tela: Assinatura de E-mail
 comunicado.html       tela: Comunicado
 foto-whatsapp.html    tela: Foto do WhatsApp
 controle-saida.html   tela: Controle de Saída de Equipamentos/Ferramentas
+etiqueta-envio.html   tela: Etiqueta de Envio
 css/
   base.css            variáveis, header, abas, painéis, formulário, botões, toast
   assinatura.css      só da tela de assinatura
   comunicado.css      só da tela de comunicado
   foto-whatsapp.css   só da tela de foto
   controle-saida.css  só da tela de saída (documento A4 + regras de impressão)
+  etiqueta-envio.css  só da tela de etiqueta (etiqueta em cm + regras de impressão)
 js/
   assets.js           imagens em base64 (logo, ícones e template da foto)
   shared.js           toast, validação, exportação PNG (window.App)
   assinatura.js       lógica da tela de assinatura
   comunicado.js       lógica da tela de comunicado
-  foto-whatsapp.js    lógica da tela de foto (canvas, arrastar, zoom)
+  foto-whatsapp.js    lógica da tela de foto (canvas, arrastar, zoom, modo só texto)
   controle-saida.js   lógica da tela de saída (itens, data, impressão)
+  etiqueta-envio.js   lógica da tela de etiqueta (tamanhos, ajuste do texto, impressão)
 img/
   favicon.ico, icon-192.png, apple-touch-icon.png   ícone da aba
   logo-guarana-mineiro.png                          logo do documento de saída
@@ -69,6 +80,8 @@ O template é um PNG quadrado com um círculo **transparente** no meio (a foto a
 
 1. Substitua `template` em `js/assets.js` pelo novo PNG em base64.
 2. Ajuste, no topo de `js/foto-whatsapp.js`, `TEMPLATE_SIZE` e `HOLE` (centro e raio do círculo, em pixels do PNG original).
+
+O modo **Só texto (setor)** não usa esse template: ele é desenhado direto no canvas. Cores, posição do texto e tamanho do logo ficam nas constantes `COR_FUNDO`, `COR_CIRCULO`, `TXT` e `LOGO`, no topo de `js/foto-whatsapp.js`.
 
 ## Como trocar o logo do documento de saída
 

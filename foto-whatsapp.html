@@ -40,23 +40,41 @@
       <h2 id="foto-form-title">Sua foto</h2>
       <p class="panel__hint">A foto é editada só no seu navegador — nada é enviado a nenhum servidor.</p>
 
-      <input type="file" id="input-foto" accept="image/*" hidden>
-      <div class="foto-buttons">
-        <button type="button" class="btn btn-secondary" id="btn-escolher">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-          <span id="btn-escolher-text">Escolher foto</span>
-        </button>
-        <button type="button" class="btn btn-secondary" id="btn-remover" hidden>Remover foto</button>
+      <div class="seg" role="radiogroup" aria-label="Tipo de foto">
+        <button type="button" class="seg__btn is-active" data-modo="pessoa" role="radio" aria-checked="true">Foto de pessoa</button>
+        <button type="button" class="seg__btn" data-modo="texto" role="radio" aria-checked="false">Só texto (setor)</button>
       </div>
-      <p class="foto-hint">Use uma foto de frente e bem iluminada, em JPG ou PNG. Você também pode arrastar a imagem para a pré-visualização.</p>
 
-      <div class="zoom is-disabled" id="zoom-wrap">
-        <label class="zoom__label" for="input-zoom">
-          <span>Zoom</span>
-          <span class="zoom__value" id="zoom-value">100%</span>
-        </label>
-        <input type="range" id="input-zoom" min="100" max="400" step="1" value="100" disabled>
-        <p class="foto-hint">Arraste a foto para enquadrar o rosto. Também funciona com a roda do mouse e as setas do teclado.</p>
+      <!-- ===== Modo: foto de pessoa ===== -->
+      <div id="modo-pessoa">
+        <input type="file" id="input-foto" accept="image/*" hidden>
+        <div class="foto-buttons">
+          <button type="button" class="btn btn-secondary" id="btn-escolher">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            <span id="btn-escolher-text">Escolher foto</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-remover" hidden>Remover foto</button>
+        </div>
+        <p class="foto-hint">Use uma foto de frente e bem iluminada, em JPG ou PNG. Você também pode arrastar a imagem para a pré-visualização.</p>
+
+        <div class="zoom is-disabled" id="zoom-wrap">
+          <label class="zoom__label" for="input-zoom">
+            <span>Zoom</span>
+            <span class="zoom__value" id="zoom-value">100%</span>
+          </label>
+          <input type="range" id="input-zoom" min="100" max="400" step="1" value="100" disabled>
+          <p class="foto-hint">Arraste a foto para enquadrar o rosto. Também funciona com a roda do mouse e as setas do teclado.</p>
+        </div>
+      </div>
+
+      <!-- ===== Modo: só texto (WhatsApp geral do setor) ===== -->
+      <div id="modo-texto" hidden>
+        <div class="field">
+          <label for="input-foto-texto">Texto da foto <span class="req">*</span></label>
+          <input id="input-foto-texto" type="text" placeholder="Ex.: Processos" maxlength="40" autocomplete="off">
+          <div class="field__error" id="error-foto-texto">Informe o texto da foto (nome do setor).</div>
+          <p class="foto-hint">O texto sai em maiúsculas, em negrito e centralizado no círculo, com o logo da empresa embaixo. Nomes compridos quebram em até 3 linhas.</p>
+        </div>
       </div>
     </section>
 

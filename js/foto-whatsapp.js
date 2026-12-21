@@ -1,6 +1,9 @@
 /* ============================================================
    foto-whatsapp.js — tela "Foto do WhatsApp"
-   Coloca a foto da pessoa dentro do template da empresa.
+   Dois modos:
+   - Foto de pessoa: coloca a foto dentro do template da empresa.
+   - Só texto (setor): gera a foto do WhatsApp geral de um setor
+     (fundo amarelo, círculo vermelho, texto e logo).
    Depende de: assets.js (template), shared.js (window.App)
    ============================================================ */
 (function(){
@@ -15,6 +18,21 @@
   var HOLE = { cx: 833.5, cy: 833.5, r: 649.5 };
   var BLEED = 3;               // a foto passa 3px do círculo (evita fresta na borda)
   var ZOOM_MIN = 1, ZOOM_MAX = 4;
+
+  /* ---- Modo "só texto" (medidas para o canvas de 1080px) ---- */
+  var COR_FUNDO = '#F8E123';   // amarelo
+  var COR_CIRCULO = '#CE0034'; // vermelho
+  var FONT_TEXTO = 'Arial, "Helvetica Neue", Helvetica, sans-serif';
+  var TXT = {
+    cx: 540, cy: 540, r: 503,  // círculo vermelho
+    centroY: 488,              // centro vertical do texto de 1 linha
+    centroYMulti: 466,         // centro vertical com 2 ou 3 linhas (afasta do logo)
+    maxW: 800,                 // largura máxima de uma linha
+    maxBlocoH: 300,            // altura máxima do bloco de texto
+    fonteMax: 135, fonteMin: 40,
+    entrelinha: 1.12, capH: 0.716
+  };
+  var LOGO = { largura: 233, base: 981, moldura: 6, raio: 26, raioInterno: 20 };
 
   var K = OUTPUT_SIZE / TEMPLATE_SIZE;   // template original -> canvas
   var holeX = HOLE.cx * K, holeY = HOLE.cy * K;
@@ -36,10 +54,21 @@
   var zoomWrap = document.getElementById('zoom-wrap');
   var inputZoom = document.getElementById('input-zoom');
   var zoomValue = document.getElementById('zoom-value');
+  var segBtns = document.querySelectorAll('.seg__btn');
+  var painelPessoa = document.getElementById('modo-pessoa');
+  var painelTexto = document.getElementById('modo-texto');
+  var inputTexto = document.getElementById('input-foto-texto');
+  var errTexto = document.getElementById('error-foto-texto');
 
   /* ============ Estado ============ */
   // x, y = quanto o centro da foto está deslocado do centro do círculo (px do canvas)
   var state = { img: null, fileName: '', zoom: 1, x: 0, y: 0 };
+  var modo = 'pessoa';   // 'pessoa' ou 'texto'
+
+  var logoImg = new Image();
+  var logoReady = false;
+  logoImg.onload = function(){ logoReady = true; if (modo === 'texto') draw(); };
+  logoImg.src = window.ASSETS.logo;
 
   var templateImg = new Image();
   var templateReady = false;
@@ -76,9 +105,104 @@
     ctx.fillText('ou clique para escolher', holeX, holeY + 36);
   }
 
+  /* ============ Desenho: modo só texto ============ */
+  function caminhoArredondado(x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  // Quebra o texto em linhas (por palavras) que cabem em TXT.maxW
+  function quebrarLinhas(texto, fonte){
+    ctx.font = 'bold ' + fonte + 'px ' + FONT_TEXTO;
+    var palavras = texto.split(/\s+/);
+    var linhas = [], atual = '';
+    palavras.forEach(function(p){
+      var teste = atual ? atual + ' ' + p : p;
+      if (!atual || ctx.measureText(teste).width <= TXT.maxW){
+        atual = teste;
+      } else {
+        linhas.push(atual);
+        atual = p;
+      }
+    });
+    if (atual) linhas.push(atual);
+    return linhas;
+  }
+
+  // Procura a maior fonte em que o texto cabe em até 3 linhas
+  function ajustarTexto(texto){
+    for (var f = TXT.fonteMax; f >= TXT.fonteMin; f -= 2){
+      var linhas = quebrarLinhas(texto, f);
+      var maior = 0;
+      linhas.forEach(function(l){ maior = Math.max(maior, ctx.measureText(l).width); });
+      if (linhas.length <= 3 && maior <= TXT.maxW &&
+          linhas.length * f * TXT.entrelinha <= TXT.maxBlocoH){
+        return { fonte: f, linhas: linhas };
+      }
+    }
+    return { fonte: TXT.fonteMin, linhas: quebrarLinhas(texto, TXT.fonteMin).slice(0, 3) };
+  }
+
+  function drawTexto(){
+    ctx.fillStyle = COR_FUNDO;
+    ctx.fillRect(0, 0, OUTPUT_SIZE, OUTPUT_SIZE);
+
+    ctx.fillStyle = COR_CIRCULO;
+    ctx.beginPath();
+    ctx.arc(TXT.cx, TXT.cy, TXT.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    var digitado = inputTexto.value.trim().replace(/\s+/g, ' ');
+    var vazio = digitado.length === 0;
+    var texto = (vazio ? 'Nome do setor' : digitado).toLocaleUpperCase('pt-BR');
+    var ajuste = ajustarTexto(texto);
+    var altLinha = ajuste.fonte * TXT.entrelinha;
+    var altMaiuscula = ajuste.fonte * TXT.capH;
+
+    ctx.save();
+    if (vazio) ctx.globalAlpha = 0.55;      // exemplo em tom mais claro
+    ctx.fillStyle = COR_FUNDO;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = 'bold ' + ajuste.fonte + 'px ' + FONT_TEXTO;
+    ajuste.linhas.forEach(function(linha, i){
+      var base = ajuste.linhas.length === 1 ? TXT.centroY : TXT.centroYMulti;
+      var centro = base + (i - (ajuste.linhas.length - 1) / 2) * altLinha;
+      ctx.fillText(linha, OUTPUT_SIZE / 2, centro + altMaiuscula / 2);
+    });
+    ctx.restore();
+
+    // Logo com moldura branca, embaixo do círculo
+    if (logoReady){
+      var lw = LOGO.largura;
+      var lh = lw * logoImg.naturalHeight / logoImg.naturalWidth;
+      var lx = (OUTPUT_SIZE - lw) / 2;
+      var ly = LOGO.base - lh;
+      var m = LOGO.moldura;
+      ctx.fillStyle = '#ffffff';
+      caminhoArredondado(lx - m, ly - m, lw + m * 2, lh + m * 2, LOGO.raio);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(30,30,30,0.7)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.save();
+      caminhoArredondado(lx, ly, lw, lh, LOGO.raioInterno);
+      ctx.clip();
+      ctx.drawImage(logoImg, lx, ly, lw, lh);
+      ctx.restore();
+    }
+  }
+
   function draw(){
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
+    if (modo === 'texto'){ drawTexto(); return; }
+
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, OUTPUT_SIZE, OUTPUT_SIZE);
 
@@ -105,11 +229,16 @@
   /* ============ Interface ============ */
   function updateUI(){
     var has = !!state.img;
-    canvas.classList.toggle('has-photo', has);
-    canvas.setAttribute('role', has ? 'img' : 'button');
-    canvas.setAttribute('aria-label', has
-      ? 'Foto dentro do template. Arraste ou use as setas para enquadrar, mais e menos para o zoom.'
-      : 'Escolher uma foto');
+    var pessoa = modo === 'pessoa';
+    canvas.classList.toggle('has-photo', has && pessoa);
+    canvas.classList.toggle('modo-texto', !pessoa);
+    canvas.setAttribute('role', (has || !pessoa) ? 'img' : 'button');
+    canvas.setAttribute('aria-label', !pessoa
+      ? 'Prévia da foto com o texto do setor.'
+      : has
+        ? 'Foto dentro do template. Arraste ou use as setas para enquadrar, mais e menos para o zoom.'
+        : 'Escolher uma foto');
+    canvas.tabIndex = pessoa ? 0 : -1;
     btnEscolherText.textContent = has ? 'Trocar foto' : 'Escolher foto';
     btnRemover.hidden = !has;
     inputZoom.disabled = !has;
@@ -179,6 +308,7 @@
   ['dragenter', 'dragover'].forEach(function(type){
     shell.addEventListener(type, function(e){
       e.preventDefault();
+      if (modo !== 'pessoa') return;
       shell.classList.add('is-dragover');
     });
   });
@@ -188,13 +318,14 @@
   shell.addEventListener('drop', function(e){
     e.preventDefault();
     shell.classList.remove('is-dragover');
+    if (modo !== 'pessoa') return;
     loadFile(e.dataTransfer.files[0]);
   });
 
   /* ============ Enquadrar: arrastar, roda do mouse, teclado, slider ============ */
   var drag = null;
   canvas.addEventListener('pointerdown', function(e){
-    if (!state.img) return;
+    if (modo !== 'pessoa' || !state.img) return;
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
     canvas.setPointerCapture(e.pointerId);
     canvas.classList.add('dragging');
@@ -219,16 +350,17 @@
   canvas.addEventListener('pointercancel', endDrag);
 
   canvas.addEventListener('click', function(){
-    if (!state.img) inputFoto.click();
+    if (modo === 'pessoa' && !state.img) inputFoto.click();
   });
 
   canvas.addEventListener('wheel', function(e){
-    if (!state.img) return;
+    if (modo !== 'pessoa' || !state.img) return;
     e.preventDefault();
     setZoom(state.zoom * (e.deltaY < 0 ? 1.08 : 1 / 1.08));
   }, { passive: false });
 
   canvas.addEventListener('keydown', function(e){
+    if (modo !== 'pessoa') return;
     if (!state.img){
       if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); inputFoto.click(); }
       return;
@@ -261,19 +393,58 @@
   }
 
   btnBaixar.addEventListener('click', function(){
-    if (!state.img){
-      showToast('Escolha uma foto antes de baixar.', true);
-      return;
+    var nome, sucessoCopia, sucessoBaixar;
+
+    if (modo === 'texto'){
+      if (inputTexto.value.trim().length < 2){
+        App.setFieldState(inputTexto, errTexto, false);
+        showToast('Informe o texto da foto antes de baixar.', true);
+        return;
+      }
+      nome = 'foto-whatsapp-' + App.slugify(inputTexto.value) + '.png';
+      sucessoCopia = 'Foto salva com sucesso!';
+      sucessoBaixar = 'Foto baixada com sucesso!';
+    } else {
+      if (!state.img){
+        showToast('Escolha uma foto antes de baixar.', true);
+        return;
+      }
+      nome = suggestedFileName();
+      sucessoCopia = 'Foto salva com sucesso!';
+      sucessoBaixar = 'Foto baixada com sucesso!';
     }
+
     btnBaixar.disabled = true;
     draw(); // garante o quadro mais recente antes de exportar
-    App.saveCanvasAsPng(
-      canvas, suggestedFileName(),
-      'Foto salva com sucesso!',
-      'Foto baixada com sucesso!'
-    ).catch(App.showExportError).finally(function(){
-      btnBaixar.disabled = false;
+    App.saveCanvasAsPng(canvas, nome, sucessoCopia, sucessoBaixar)
+      .catch(App.showExportError).finally(function(){
+        btnBaixar.disabled = false;
+      });
+  });
+
+  /* ============ Escolha do modo (pessoa / só texto) ============ */
+  function setModo(novo){
+    modo = novo;
+    segBtns.forEach(function(b){
+      var ativo = b.getAttribute('data-modo') === novo;
+      b.classList.toggle('is-active', ativo);
+      b.setAttribute('aria-checked', ativo ? 'true' : 'false');
     });
+    painelPessoa.hidden = novo !== 'pessoa';
+    painelTexto.hidden = novo !== 'texto';
+    shell.classList.remove('is-dragover');
+    updateUI();
+    draw();
+  }
+  segBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setModo(b.getAttribute('data-modo')); });
+  });
+
+  inputTexto.addEventListener('input', function(){
+    if (inputTexto.classList.contains('invalid')){
+      App.setFieldState(inputTexto, errTexto, inputTexto.value.trim().length >= 2);
+    }
+    requestDraw();
   });
 
   /* initial paint */

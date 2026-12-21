@@ -11,6 +11,38 @@
   flex-wrap:wrap;
 }
 
+/* ---------- Escolha do tipo de foto (pessoa / só texto) ---------- */
+.seg{
+  display:flex;
+  gap:4px;
+  padding:4px;
+  margin-bottom:18px;
+  background: var(--gray-100);
+  border:1px solid var(--gray-200);
+  border-radius:10px;
+}
+.seg__btn{
+  flex:1;
+  appearance:none;
+  border:none;
+  background:none;
+  cursor:pointer;
+  font-family: var(--font-ui);
+  font-size:13px;
+  font-weight:600;
+  color: var(--gray-600);
+  padding:9px 10px;
+  border-radius:7px;
+  transition: color .15s ease, background .15s ease;
+}
+.seg__btn:hover{ color: var(--gray-900); }
+.seg__btn.is-active{
+  background: var(--paper);
+  color: var(--red);
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+.seg__btn:focus-visible{ outline:2px solid var(--red-soft); outline-offset:2px; }
+
 .foto-hint{
   font-size: 11.5px;
   color: var(--gray-400);
@@ -64,6 +96,7 @@
   touch-action:none; /* no celular, arrastar move a foto em vez de rolar a página */
 }
 #foto-canvas.has-photo.dragging{ cursor:grabbing; }
+#foto-canvas.modo-texto{ cursor:default; }
 #foto-canvas:focus-visible{
   outline: 2px solid var(--red-soft);
   outline-offset: 3px;
