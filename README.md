@@ -1,6 +1,6 @@
 # Central de Materiais Internos
 
-Ferramenta interna da **Refrigerantes do Triângulo** para gerar materiais padronizados em segundos: assinatura de e-mail, comunicados, foto de perfil do WhatsApp, controle de saída de equipamentos e etiqueta de envio para as unidades.
+Ferramenta interna da **Refrigerantes do Triângulo** para gerar materiais padronizados em segundos: assinatura de e-mail, comunicados, foto de perfil do WhatsApp, controle de saída de equipamentos, etiqueta de envio para as unidades e passe de portaria.
 
 É um site **estático** (HTML, CSS e JavaScript puro). Não precisa de instalação, servidor nem banco de dados: basta abrir o `index.html` no navegador com duplo clique.
 
@@ -15,6 +15,7 @@ Ferramenta interna da **Refrigerantes do Triângulo** para gerar materiais padro
 | Foto do WhatsApp | `foto-whatsapp.html` | Dois modos: **Foto de pessoa** (enquadra uma foto, com arrastar e zoom, dentro do template circular da empresa) e **Só texto (setor)** (foto para WhatsApp geral de setores: fundo amarelo, círculo vermelho, texto e logo). | Imagem PNG quadrada de 1080×1080 px |
 | Saída de Equipamentos | `controle-saida.html` | Preenche nome, data, serviço e lista de equipamentos e gera o *Controle de Saída de Equipamentos/Ferramentas – Uso Externo*. | Documento A4 pronto para **imprimir** ou salvar em PDF |
 | Etiqueta de Envio | `etiqueta-envio.html` | Monta a etiqueta para caixas enviadas a outras unidades (aviso, PARA, cidade e DE) em tamanho grande, médio, pequeno ou personalizado. O texto se ajusta sozinho ao tamanho. | Etiqueta em tamanho real para **imprimir** ou salvar em PDF |
+| Passe de Portaria | `passe-portaria.html` | Preenche colaborador, data, período da autorização (início e fim), escolhe o que está saindo (equipamentos de TI, produtos da empresa, patrimônio), preenche os campos de cada opção marcada, informa o nome e o cargo de quem autoriza e gera o *Formulário de Passe de Portaria (Permanente ou provisório)*. | Documento A4 pronto para **imprimir** ou salvar em PDF |
 
 ### Dicas de uso
 
@@ -27,6 +28,11 @@ Ferramenta interna da **Refrigerantes do Triângulo** para gerar materiais padro
   - A etiqueta sai no canto superior da folha A4, com 1 cm de margem. Nos tamanhos menores, use a borda tracejada para recortar.
   - O controle "Tamanho do texto" reduz a letra se quiser mais espaço em volta. Nomes muito compridos quebram em duas linhas automaticamente.
   - Na impressão, escolha papel A4 e escala 100% ("Tamanho real").
+- **Passe de portaria:**
+  - O nome e o cargo de quem autoriza ficam salvos no navegador e saem em dois lugares: no texto "Eu, NOME," e na assinatura.
+  - O período tem os atalhos "Só hoje (provisório)" e "6 meses (permanente)". A data final nunca pode ser anterior à inicial.
+  - Em "O que está saindo" há 3 opções para marcar (Equipamentos TI, Produtos fabricados da empresa e Equipamentos ou objetos de patrimônio), podendo marcar mais de uma. Ao marcar uma opção, aparece o campo dela (em Equipamentos TI: tipo de aparelho e Nº de série), e o preenchimento é obrigatório. O item marcado sai com `( X )` e o texto padrão é substituído pelo que foi escrito; os não marcados ficam com o texto padrão e o `( )` vazio. É preciso marcar pelo menos uma opção.
+  - Na impressão, escolha papel A4, retrato, escala 100%. Se aparecerem cabeçalho e rodapé do navegador, desmarque "Cabeçalhos e rodapés".
 - **Saída de equipamentos:**
   - O nome do funcionário fica salvo no navegador; a data já vem com o dia de hoje.
   - A tabela tem no mínimo 9 linhas e aceita até 20 itens (para caber em uma página A4).
@@ -35,7 +41,7 @@ Ferramenta interna da **Refrigerantes do Triângulo** para gerar materiais padro
 ## Requisitos
 
 - Navegador atual (Chrome, Edge ou Firefox).
-- **Internet** nas telas de Assinatura e Comunicado: elas carregam a biblioteca [html2canvas](https://html2canvas.hertzen.com/) por CDN (com um segundo CDN de reserva) para gerar a imagem. As telas de Foto do WhatsApp, Saída de Equipamentos e Etiqueta de Envio funcionam sem internet.
+- **Internet** nas telas de Assinatura e Comunicado: elas carregam a biblioteca [html2canvas](https://html2canvas.hertzen.com/) por CDN (com um segundo CDN de reserva) para gerar a imagem. As telas de Foto do WhatsApp, Saída de Equipamentos, Etiqueta de Envio e Passe de Portaria funcionam sem internet.
 
 ## Estrutura do projeto
 
@@ -45,6 +51,7 @@ comunicado.html       tela: Comunicado
 foto-whatsapp.html    tela: Foto do WhatsApp
 controle-saida.html   tela: Controle de Saída de Equipamentos/Ferramentas
 etiqueta-envio.html   tela: Etiqueta de Envio
+passe-portaria.html   tela: Passe de Portaria
 css/
   base.css            variáveis, header, abas, painéis, formulário, botões, toast
   assinatura.css      só da tela de assinatura
@@ -52,6 +59,7 @@ css/
   foto-whatsapp.css   só da tela de foto
   controle-saida.css  só da tela de saída (documento A4 + regras de impressão)
   etiqueta-envio.css  só da tela de etiqueta (etiqueta em cm + regras de impressão)
+  passe-portaria.css  só da tela de passe (documento A4 + regras de impressão)
 js/
   assets.js           imagens em base64 (logo, ícones e template da foto)
   shared.js           toast, validação, exportação PNG (window.App)
@@ -60,6 +68,7 @@ js/
   foto-whatsapp.js    lógica da tela de foto (canvas, arrastar, zoom, modo só texto)
   controle-saida.js   lógica da tela de saída (itens, data, impressão)
   etiqueta-envio.js   lógica da tela de etiqueta (tamanhos, ajuste do texto, impressão)
+  passe-portaria.js   lógica da tela de passe (datas, itens, validação, impressão)
 img/
   favicon.ico, icon-192.png, apple-touch-icon.png   ícone da aba
   logo-guarana-mineiro.png                          logo do documento de saída

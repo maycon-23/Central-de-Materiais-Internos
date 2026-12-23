@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passe de Portaria — Refrigerantes do Triângulo</title>
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/passe-portaria.css">
+</head>
+<body>
+
+  <!-- ============ Header component ============ -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="app-header__mark" aria-hidden="true"></div>
+      <div>
+        <h1>Central de Materiais Internos</h1>
+        <p>Assinaturas de e-mail e comunicados, prontos em segundos.</p>
+      </div>
+      <span class="app-header__badge">Refrigerantes do Triângulo</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ Navegação entre telas ============ -->
+    <nav class="tabs" aria-label="Telas">
+      <a class="tab-link" href="index.html">Assinatura de E-mail</a>
+      <a class="tab-link" href="comunicado.html">Comunicado</a>
+      <a class="tab-link" href="foto-whatsapp.html">Foto do WhatsApp</a>
+      <a class="tab-link" href="controle-saida.html">Saída de Equipamentos</a>
+      <a class="tab-link" href="etiqueta-envio.html">Etiqueta de Envio</a>
+      <a class="tab-link active" href="passe-portaria.html" aria-current="page">Passe de Portaria</a>
+    </nav>
+
+    <div class="tab-grid">
+    <!-- ============ PasseForm component ============ -->
+    <section class="panel" aria-labelledby="pp-form-title">
+      <h2 id="pp-form-title">Dados do passe</h2>
+      <p class="panel__hint">Os dados ficam só no seu navegador — nada é enviado a nenhum servidor.</p>
+
+      <form id="pp-form" novalidate>
+        <div class="pp-group">Colaborador</div>
+
+        <div class="field">
+          <label for="input-pp-colab">Nome do colaborador <span class="req">*</span></label>
+          <input id="input-pp-colab" type="text" placeholder="Ex.: Maria da Silva" maxlength="70" autocomplete="off">
+          <div class="field__error" id="error-pp-colab">Informe o nome do colaborador.</div>
+        </div>
+
+        <div class="field">
+          <label for="input-pp-data">Data do formulário <span class="req">*</span></label>
+          <input id="input-pp-data" type="date">
+          <div class="field__error" id="error-pp-data">Informe a data.</div>
+        </div>
+
+        <div class="pp-sep"></div>
+        <div class="pp-group">Período da autorização</div>
+
+        <div class="pp-dates">
+          <div class="field">
+            <label for="input-pp-inicio">De <span class="req">*</span></label>
+            <input id="input-pp-inicio" type="date">
+            <div class="field__error" id="error-pp-inicio">Informe a data inicial.</div>
+          </div>
+          <div class="field">
+            <label for="input-pp-fim">Até <span class="req">*</span></label>
+            <input id="input-pp-fim" type="date">
+            <div class="field__error" id="error-pp-fim">Informe a data final.</div>
+          </div>
+        </div>
+        <div class="pp-chips">
+          <button type="button" class="pp-chip" id="chip-hoje">Só hoje (provisório)</button>
+          <button type="button" class="pp-chip" id="chip-6meses">6 meses (permanente)</button>
+        </div>
+
+        <div class="pp-sep"></div>
+        <div class="pp-group">O que está saindo <span class="req">*</span></div>
+        <p class="field__hint pp-hint-first">Marque o que está saindo (pode ser mais de uma opção). Ao marcar, aparece o campo para preencher, que passa a ser obrigatório. O item marcado sai com <strong>X</strong> e o texto padrão é substituído pelo que você escrever.</p>
+
+        <div class="pp-opcoes" role="group" aria-label="O que está saindo">
+
+          <label class="pp-opcao" id="opc-pp-ti">
+            <input type="checkbox" id="chk-pp-ti">
+            <span>Equipamentos TI</span>
+          </label>
+          <div class="pp-detalhe" id="det-pp-ti" hidden>
+            <div class="field">
+              <label for="input-pp-ti-tipo">Tipo de aparelho <span class="req">*</span></label>
+              <input id="input-pp-ti-tipo" type="text" placeholder="Ex.: Notebook – LENOVO" maxlength="80" autocomplete="off">
+              <div class="field__error" id="error-pp-ti-tipo">Informe o tipo de aparelho.</div>
+            </div>
+            <div class="field">
+              <label for="input-pp-ti-serie">Nº de série <span class="req">*</span></label>
+              <input id="input-pp-ti-serie" type="text" placeholder="Ex.: PE0FRPLE" maxlength="40" autocomplete="off">
+              <div class="field__error" id="error-pp-ti-serie">Informe o Nº de série.</div>
+            </div>
+          </div>
+
+          <label class="pp-opcao" id="opc-pp-prod">
+            <input type="checkbox" id="chk-pp-prod">
+            <span>Produtos fabricados da empresa</span>
+          </label>
+          <div class="pp-detalhe" id="det-pp-prod" hidden>
+            <div class="field">
+              <label for="input-pp-prod">Produtos <span class="req">*</span></label>
+              <input id="input-pp-prod" type="text" placeholder="Nome, quantidade, se há ou nota" maxlength="200" autocomplete="off">
+              <div class="field__error" id="error-pp-prod">Informe o nome, a quantidade e se há nota.</div>
+            </div>
+          </div>
+
+          <label class="pp-opcao" id="opc-pp-patr">
+            <input type="checkbox" id="chk-pp-patr">
+            <span>Equipamentos ou objetos de patrimônio da empresa</span>
+          </label>
+          <div class="pp-detalhe" id="det-pp-patr" hidden>
+            <div class="field">
+              <label for="input-pp-patr">Descrição <span class="req">*</span></label>
+              <input id="input-pp-patr" type="text" placeholder="Marca, cor, Nº de série, Nº de patrimônio" maxlength="200" autocomplete="off">
+              <div class="field__error" id="error-pp-patr">Descreva o que identifica o equipamento ou objeto.</div>
+            </div>
+          </div>
+
+        </div>
+        <div class="field__error" id="error-pp-itens">Marque pelo menos uma opção.</div>
+
+        <div class="pp-sep"></div>
+        <div class="pp-group">Quem autoriza (assinatura)</div>
+
+        <div class="field">
+          <label for="input-pp-autoriza">Seu nome <span class="req">*</span></label>
+          <input id="input-pp-autoriza" type="text" placeholder="Ex.: Werley Pires Gomes" maxlength="70" autocomplete="name">
+          <div class="field__error" id="error-pp-autoriza">Informe o seu nome.</div>
+        </div>
+
+        <div class="field">
+          <label for="input-pp-cargo">Seu cargo <span class="req">*</span></label>
+          <input id="input-pp-cargo" type="text" placeholder="Ex.: Especialista de TI" maxlength="60" autocomplete="organization-title">
+          <div class="field__error" id="error-pp-cargo">Informe o seu cargo.</div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ PassePreview + PasseGenerator components ============ -->
+    <section class="panel" aria-labelledby="pp-preview-title">
+      <h2 id="pp-preview-title">Pré-visualização</h2>
+      <p class="panel__hint">Atualizada automaticamente enquanto você digita.</p>
+
+      <div class="preview-shell preview-shell--pp">
+        <div id="pp-scale-outer">
+        <div id="pp-frame" class="pp">
+          <div class="pp-banner">
+            <span class="pp-banner__texto">Refrigerantes do Triângulo Ltda.</span>
+            <img class="pp-banner__logo" data-asset="logo" alt="Refrigerantes do Triângulo">
+          </div>
+
+          <div class="pp-title">Formulário de Passe de Portaria (Permanente ou provisório)</div>
+
+          <div class="pp-ident">
+            <div class="pp-ident__nome"><strong>Nome:</strong> <span id="pp-colab"></span></div>
+            <div class="pp-ident__data"><strong>Data:</strong> <span id="pp-data"></span></div>
+          </div>
+
+          <p class="pp-texto">Eu, <strong id="pp-autoriza-texto">NOME DE QUEM AUTORIZA</strong>, autorizo o colaborador citado acima a sair e entrar na empresa no período de <strong id="pp-periodo">DD/MM/AAAA a DD/MM/AAAA</strong>, a sair pelas portarias portando:</p>
+
+          <p class="pp-item" id="pp-item1"></p>
+          <p class="pp-item" id="pp-item2"></p>
+          <p class="pp-item" id="pp-item3"></p>
+
+          <p class="pp-aten">Atenciosamente;</p>
+
+          <div class="pp-assin">
+            <div class="pp-assin__linha"></div>
+            <div id="pp-assin-nome">Nome de quem autoriza</div>
+            <div id="pp-assin-cargo">Cargo</div>
+            <div>Refrig. Do Triangulo</div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btn-pp-imprimir">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Imprimir passe
+        </button>
+      </div>
+
+      <p class="footnote">Na janela de impressão, escolha papel A4, orientação retrato e escala 100%. Para guardar em PDF, selecione “Salvar como PDF” como impressora. Se aparecerem cabeçalho e rodapé do navegador, desmarque “Cabeçalhos e rodapés”.</p>
+    </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="toast-text"></span>
+  </div>
+
+  <script src="js/assets.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/passe-portaria.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+/* ============================================================
+   passe-portaria.css — somente a tela "Passe de Portaria"
+   (campos do formulário, documento A4 e regras de impressão)
+   ============================================================ */
+
+/* ---------- Formulário ---------- */
+.pp-group{
+  font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  color: var(--gray-600); margin:0 0 12px;
+}
+.pp-sep{ height:1px; background:var(--gray-200); margin:6px 0 18px; }
+.pp-dates{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.pp-chips{ display:flex; gap:8px; flex-wrap:wrap; margin:-4px 0 16px; }
+.pp-chip{
+  appearance:none; cursor:pointer; font-family:var(--font-ui); font-size:12px; font-weight:600;
+  color:var(--gray-600); background:var(--paper); border:1px solid var(--gray-200);
+  border-radius:999px; padding:6px 12px; transition:border-color .15s, color .15s;
+}
+.pp-chip:hover{ border-color:var(--gray-400); color:var(--gray-900); }
+/* Opções de "o que está saindo": marcar mostra o campo daquela opção */
+.pp-opcoes{ display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
+.pp-opcao{
+  display:flex; align-items:center; gap:10px; padding:11px 12px; cursor:pointer;
+  border:1px solid var(--gray-200); border-radius:8px; background:var(--gray-100);
+  font-size:13.5px; font-weight:600; color:var(--gray-900);
+  transition:border-color .15s, background .15s;
+}
+.pp-opcao:hover{ border-color:var(--gray-400); }
+.pp-opcao input{ width:16px; height:16px; margin:0; flex:none; accent-color:var(--red); cursor:pointer; }
+.pp-opcao.is-on{ background:#fdf2f2; border-color:var(--red-soft); }
+.pp-detalhe{ padding:6px 2px 0 26px; }
+.pp-detalhe .field{ margin-bottom:12px; }
+.pp-group .req{ color:var(--red); }
+.field__hint{ font-size:11.5px; color:var(--gray-400); margin:0 0 14px; line-height:1.5; }
+.field__hint strong{ color:var(--gray-600); }
+
+/* ---------- Pré-visualização: escala do documento ---------- */
+.preview-shell--pp{ display:block; padding:16px; overflow:hidden; }
+#pp-scale-outer{ width:100%; position:relative; overflow:hidden; }
+
+/* ---------- Documento (largura útil de 17,1 cm: A4 com margens de ~2 cm, como no modelo em Word) ---------- */
+.pp{
+  width:17.1cm; background:#fff; color:#000;
+  font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:18.67px; /* 14 pt */
+  line-height:0.9cm;
+  padding:0 0 1cm; transform-origin: top left;
+}
+.pp :where(p, div){ margin:0; }
+
+.pp-banner{
+  position:relative; height:1.75cm; background:#FEDE21;
+  display:flex; align-items:center; justify-content:center;
+}
+.pp-banner__texto{ font-weight:bold; font-size:15px; line-height:1.2; color:#2b2b2b; }
+.pp-banner__logo{ position:absolute; right:1.25cm; top:50%; transform:translateY(-50%); height:1.56cm; width:auto; display:block; }
+
+.pp-title{ margin-top:0.38cm; font-weight:bold; font-size:25.7px; line-height:0.85cm; white-space:nowrap; }
+
+.pp-ident{ display:flex; margin-top:0.29cm; height:0.6cm; border:1px solid #000; font-size:16px; line-height:1.1; }
+.pp-ident > div{ padding:0 8px; display:flex; align-items:center; gap:5px; overflow:hidden; white-space:nowrap; }
+.pp-ident__nome{ flex:0 0 70%; border-right:1px solid #000; }
+.pp-ident__data{ flex:1; }
+
+.pp-texto{ margin-top:0.85cm; text-align:justify; }
+.pp-texto + .pp-item{ margin-top:0.35cm; }
+.pp-item{ text-align:justify; }
+.pp-aten{ margin-top:1.51cm; }
+
+.pp-assin{ margin-top:0.95cm; line-height:0.63cm; }
+.pp-assin__linha{ width:5cm; border-top:1px solid #000; margin-bottom:0.12cm; }
+
+/* ---------- Impressão: só o documento, em A4 ---------- */
+/* margin:0 tira data, título, link e nº da página que o navegador imprimiria;
+   o espaço do topo vem do padding do <main>. */
+@page{ size:A4 portrait; margin:0; }
+@media print{
+  html, body{ background:#fff !important; min-height:0; }
+  .app-header, .tabs, .toast, .actions, .footnote,
+  .panel > h2, .panel__hint, .tab-grid > .panel:first-child{ display:none !important; }
+  main{ max-width:none; margin:0; padding:1.31cm 0 0; }
+  .tab-grid{ display:block; }
+  .tab-grid > .panel:last-child{ border:none; padding:0; border-radius:0; box-shadow:none; }
+  .preview-shell--pp{ border:none; padding:0; background:none; overflow:visible; }
+  #pp-scale-outer{ width:auto !important; height:auto !important; overflow:visible; }
+  .pp{ transform:none !important; margin:0 auto; padding-bottom:0; }
+  *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
