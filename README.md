@@ -72,6 +72,7 @@ js/
 img/
   favicon.ico, icon-192.png, apple-touch-icon.png   ícone da aba
   logo-guarana-mineiro.png                          logo do documento de saída
+  logo-triangulo.png                                selo da logo (fundo transparente) do banner do passe de portaria
 ```
 
 Cada tela tem o seu trio `.html` + `css/<tela>.css` + `js/<tela>.js`. O que é comum a todas fica em `base.css` e `shared.js`.
@@ -92,9 +93,12 @@ O template é um PNG quadrado com um círculo **transparente** no meio (a foto a
 
 O modo **Só texto (setor)** não usa esse template: ele é desenhado direto no canvas. Cores, posição do texto e tamanho do logo ficam nas constantes `COR_FUNDO`, `COR_CIRCULO`, `TXT` e `LOGO`, no topo de `js/foto-whatsapp.js`.
 
-## Como trocar o logo do documento de saída
+## Como trocar as logos dos documentos
 
-Substitua `img/logo-guarana-mineiro.png` por outro arquivo com o **mesmo nome**. Prefira uma imagem de boa resolução (pelo menos 400 px de largura) para a impressão sair nítida.
+Substitua o arquivo da pasta `img/` por outro com o **mesmo nome**, de preferência em boa resolução (pelo menos 400 px de largura) para a impressão sair nítida:
+
+- `img/logo-guarana-mineiro.png`: documento de Saída de Equipamentos.
+- `img/logo-triangulo.png`: banner amarelo do Passe de Portaria (PNG com fundo transparente).
 
 ## Como atualizar o repositório
 
