@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gerador de Assinatura de E-mail — Refrigerantes do Triângulo</title>
+<title>Central de Materiais Internos — Refrigerantes do Triângulo</title>
 <link rel="icon" href="img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="img/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/assinatura.css">
+<link rel="stylesheet" href="css/inicio.css">
 </head>
 <body>
 
@@ -18,7 +18,7 @@
       <div class="app-header__mark" aria-hidden="true"></div>
       <div>
         <h1>Central de Materiais Internos</h1>
-        <p>Assinaturas de e-mail e comunicados, prontos em segundos.</p>
+        <p>Materiais e documentos internos, prontos em segundos.</p>
       </div>
       <span class="app-header__badge">Refrigerantes do Triângulo</span>
     </div>
@@ -27,7 +27,8 @@
   <main>
     <!-- ============ Navegação entre telas ============ -->
     <nav class="tabs" aria-label="Telas">
-      <a class="tab-link active" href="index.html" aria-current="page">Assinatura de E-mail</a>
+      <a class="tab-link active" href="index.html" aria-current="page">Início</a>
+      <a class="tab-link" href="assinatura-email.html">Assinatura de E-mail</a>
       <a class="tab-link" href="comunicado.html">Comunicado</a>
       <a class="tab-link" href="foto-whatsapp.html">Foto do WhatsApp</a>
       <a class="tab-link" href="controle-saida.html">Saída de Equipamentos</a>
@@ -35,111 +36,98 @@
       <a class="tab-link" href="passe-portaria.html">Passe de Portaria</a>
     </nav>
 
-    <div class="tab-grid">
-    <!-- ============ SignatureForm component ============ -->
-    <section class="panel" aria-labelledby="form-title">
-      <h2 id="form-title">Seus dados</h2>
-      <p class="panel__hint">Os dados ficam só no seu navegador — nada é enviado a nenhum servidor.</p>
-
-      <form id="signature-form" novalidate>
-        <div class="field">
-          <label for="input-nome">Nome completo <span class="req">*</span></label>
-          <input id="input-nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: Lidianne Cássia" maxlength="60">
-          <div class="field__error" id="error-nome">Informe seu nome completo.</div>
-        </div>
-
-        <div class="field">
-          <label for="input-cargo">Setor / Cargo <span class="req">*</span></label>
-          <input id="input-cargo" name="cargo" type="text" autocomplete="organization-title" placeholder="Ex.: Projetos &amp; Inovação" maxlength="60">
-          <div class="field__error" id="error-cargo">Informe seu setor ou cargo.</div>
-        </div>
-
-        <div class="field">
-          <label for="input-telefone">WhatsApp / Celular <span class="req">*</span></label>
-          <div class="field__phone-wrap">
-            <span class="field__prefix" aria-hidden="true">+55</span>
-            <input id="input-telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="34 9 9999-9999 ou 34 3292-4500" maxlength="16">
-          </div>
-          <div class="field__error" id="error-telefone">Informe um telefone válido, com ou sem o 9 (ex.: 34 3292-4500 ou 34 9 9999-9999).</div>
-        </div>
-
-        <div class="field">
-          <label for="input-email">E-mail <span class="req">*</span></label>
-          <input id="input-email" name="email" type="text" inputmode="email" autocomplete="email" placeholder="nome@guaranamineiro.com.br" maxlength="80">
-          <div class="field__error" id="error-email">Informe um e-mail válido.</div>
-        </div>
-      </form>
+    <!-- ============ Módulos ============ -->
+    <section class="hero">
+      <h2>O que você quer criar hoje?</h2>
+      <p>Escolha um módulo abaixo. Tudo é feito no seu navegador: nenhum dado é enviado a nenhum servidor.</p>
     </section>
 
-    <!-- ============ SignaturePreview + SignatureGenerator components ============ -->
-    <section class="panel" aria-labelledby="preview-title">
-      <h2 id="preview-title">Pré-visualização</h2>
-      <p class="panel__hint">Atualizada automaticamente enquanto você digita.</p>
+    <section class="mod-section" aria-labelledby="grupo-comunicacao">
+      <h3 id="grupo-comunicacao">Comunicação</h3>
+      <div class="mod-grid">
 
-      <div class="preview-shell">
-        <!-- Real signature markup — table-based, inline CSS, Outlook-safe.
-             Wrapped in a fixed-size frame (533x133px) so the exported PNG
-             always has the exact dimensions Marketing asked for. -->
-        <div id="signature-frame" style="width:533px; height:133px; max-width:533px; max-height:133px; overflow:hidden; background:#ffffff;">
-        <table id="signature-root" role="presentation" cellpadding="0" cellspacing="0" border="0"
-               style="width:533px; height:133px; font-family:'Arial Narrow', Arial, sans-serif; border-collapse:collapse; background:#ffffff;">
-          <tr>
-            <td valign="middle" style="width:82px; padding:0 16px 0 16px;">
-              <img data-asset="logo"
-                   alt="Refrigerantes do Triângulo — desde 1965"
-                   width="82" height="117"
-                   style="display:block; width:82px; height:117px;">
-            </td>
-            <td valign="middle" style="padding:0 16px 0 0;">
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
-                <tr>
-                  <td id="sig-nome" style="font-family:'Haettenschweiler',Impact,'Arial Narrow',sans-serif; font-size:34px; font-weight:normal; color:#CB002A; padding:0 0 2px 0; line-height:1.15; letter-spacing:0.2px; white-space:nowrap;">NOME COMPLETO</td>
-                </tr>
-                <tr>
-                  <td id="sig-cargo" style="font-family:'Arial Narrow', Arial, sans-serif; font-size:19px; font-weight:normal; color:#CB002A; padding:0 0 9px 0; line-height:1.2; white-space:nowrap;">Setor / Cargo</td>
-                </tr>
-                <tr>
-                  <td style="padding:0;">
-                    <table id="sig-contact-table" role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
-                      <tr>
-                        <td valign="middle" style="padding:0 6px 0 0;">
-                          <img data-asset="whatsapp" alt="WhatsApp" width="24" height="24" style="display:block; width:24px; height:24px;">
-                        </td>
-                        <td id="sig-telefone" valign="middle" style="font-family:'Arial Narrow', Arial, sans-serif; font-size:18px; font-weight:normal; color:#CB002A; padding:0 16px 0 0; white-space:nowrap;">34 9 9999-9999</td>
-                        <td valign="middle" style="padding:0 6px 0 0;">
-                          <img data-asset="email" alt="E-mail" width="24" height="20" style="display:block; width:24px; height:20px;">
-                        </td>
-                        <td id="sig-email" valign="middle" style="font-family:'Arial Narrow', Arial, sans-serif; font-size:18px; font-weight:normal; color:#CB002A; padding:0; white-space:nowrap;">nome@guaranamineiro.com.br</td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-        </table>
-        </div>
+        <a class="mod-card" href="assinatura-email.html">
+          <span class="mod-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 7l-10 6L2 7"></path></svg>
+          </span>
+          <h4>Assinatura de E-mail</h4>
+          <p>Monte a assinatura do Outlook com os seus dados e o logo da empresa.</p>
+          <span class="mod-card__foot">
+            <span class="mod-tag">Imagem PNG</span>
+            <span class="mod-card__go">Abrir →</span>
+          </span>
+        </a>
+
+        <a class="mod-card" href="comunicado.html">
+          <span class="mod-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+          </span>
+          <h4>Comunicado</h4>
+          <p>Crie avisos e comunicados internos com título, texto formatado e departamento.</p>
+          <span class="mod-card__foot">
+            <span class="mod-tag">Imagem PNG</span>
+            <span class="mod-card__go">Abrir →</span>
+          </span>
+        </a>
+
+        <a class="mod-card" href="foto-whatsapp.html">
+          <span class="mod-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          </span>
+          <h4>Foto do WhatsApp</h4>
+          <p>Foto de perfil no padrão da empresa: foto de pessoa ou só texto para o WhatsApp do setor.</p>
+          <span class="mod-card__foot">
+            <span class="mod-tag">Imagem PNG</span>
+            <span class="mod-card__go">Abrir →</span>
+          </span>
+        </a>
+
       </div>
-
-      <div class="actions">
-        <button type="button" class="btn btn-secondary" id="btn-baixar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          Baixar assinatura
-        </button>
-      </div>
-
-      <p class="footnote">Dica para o Outlook: em Arquivo → Opções → E-mail → Assinaturas, insira a imagem baixada e redimensione-a para 533×133px (arraste pelo canto ou defina o tamanho exato) para manter a nitidez.</p>
     </section>
-    </div>
+
+    <section class="mod-section" aria-labelledby="grupo-portaria">
+      <h3 id="grupo-portaria">Portaria e logística</h3>
+      <div class="mod-grid">
+
+        <a class="mod-card" href="controle-saida.html">
+          <span class="mod-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1"></rect><line x1="9" y1="12" x2="15" y2="12"></line><line x1="9" y1="16" x2="15" y2="16"></line></svg>
+          </span>
+          <h4>Saída de Equipamentos</h4>
+          <p>Controle de saída de equipamentos e ferramentas para uso externo.</p>
+          <span class="mod-card__foot">
+            <span class="mod-tag">Imprimir / PDF</span>
+            <span class="mod-card__go">Abrir →</span>
+          </span>
+        </a>
+
+        <a class="mod-card" href="passe-portaria.html">
+          <span class="mod-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          </span>
+          <h4>Passe de Portaria</h4>
+          <p>Autorização para sair e entrar na empresa com equipamentos ou produtos.</p>
+          <span class="mod-card__foot">
+            <span class="mod-tag">Imprimir / PDF</span>
+            <span class="mod-card__go">Abrir →</span>
+          </span>
+        </a>
+
+        <a class="mod-card" href="etiqueta-envio.html">
+          <span class="mod-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+          </span>
+          <h4>Etiqueta de Envio</h4>
+          <p>Etiqueta para caixas enviadas às unidades, em vários tamanhos.</p>
+          <span class="mod-card__foot">
+            <span class="mod-tag">Imprimir / PDF</span>
+            <span class="mod-card__go">Abrir →</span>
+          </span>
+        </a>
+
+      </div>
+    </section>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-    <span id="toast-text">Assinatura copiada com sucesso!</span>
-  </div>
-
-  <script src="js/assets.js"></script>
-  <script src="js/shared.js"></script>
-  <script src="js/assinatura.js"></script>
 </body>
 </html>

@@ -1,0 +1,57 @@
+/* ============================================================
+   inicio.css — somente a página inicial (cards dos módulos)
+   ============================================================ */
+
+.hero{ margin: 4px 0 28px; }
+.hero h2{ font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; color: var(--gray-900); }
+.hero p{ margin: 0; font-size: 14px; color: var(--gray-600); }
+
+.mod-section{ margin-bottom: 32px; }
+.mod-section h3{
+  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--gray-600); margin: 0 0 12px;
+}
+
+.mod-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.mod-card{
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--paper);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-decoration: none; color: inherit;
+  transition: transform .12s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.mod-card:hover{
+  border-color: var(--red-soft);
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  transform: translateY(-2px);
+}
+.mod-card:focus-visible{ outline: 2px solid var(--red-soft); outline-offset: 3px; }
+
+.mod-card__icon{
+  width: 44px; height: 44px; border-radius: 10px;
+  background: #fdf2f2; color: var(--red);
+  display: flex; align-items: center; justify-content: center;
+}
+.mod-card__icon svg{ width: 22px; height: 22px; }
+
+.mod-card h4{ margin: 4px 0 0; font-size: 16px; color: var(--gray-900); }
+.mod-card p{ margin: 0; font-size: 13px; line-height: 1.5; color: var(--gray-600); }
+
+.mod-card__foot{
+  margin-top: auto; padding-top: 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.mod-tag{
+  font-size: 11px; font-weight: 600; color: var(--gray-600);
+  background: var(--gray-100); border: 1px solid var(--gray-200);
+  border-radius: 999px; padding: 4px 9px;
+}
+.mod-card__go{ font-size: 13px; font-weight: 600; color: var(--red); }
+.mod-card:hover .mod-card__go{ color: var(--red-dark); }

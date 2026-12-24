@@ -2,7 +2,7 @@
 
 Ferramenta interna da **Refrigerantes do Triângulo** para gerar materiais padronizados em segundos: assinatura de e-mail, comunicados, foto de perfil do WhatsApp, controle de saída de equipamentos, etiqueta de envio para as unidades e passe de portaria.
 
-É um site **estático** (HTML, CSS e JavaScript puro). Não precisa de instalação, servidor nem banco de dados: basta abrir o `index.html` no navegador com duplo clique.
+É um site **estático** (HTML, CSS e JavaScript puro). Não precisa de instalação, servidor nem banco de dados: basta abrir o `index.html` (página inicial, com os módulos) no navegador com duplo clique.
 
 > **Privacidade:** tudo o que é digitado ou escolhido fica apenas no navegador de quem usa. Nenhum dado é enviado a servidor algum.
 
@@ -10,7 +10,8 @@ Ferramenta interna da **Refrigerantes do Triângulo** para gerar materiais padro
 
 | Tela | Arquivo | O que faz | Resultado |
 |---|---|---|---|
-| Assinatura de E-mail | `index.html` | Preenche nome, setor/cargo, WhatsApp e e-mail e monta a assinatura com o logo da empresa. | Imagem PNG (533×133 px de proporção) para usar no Outlook |
+| Início | `index.html` | Página inicial com os módulos: um card para cada tela, para escolher o documento que quer criar. | — |
+| Assinatura de E-mail | `assinatura-email.html` | Preenche nome, setor/cargo, WhatsApp e e-mail e monta a assinatura com o logo da empresa. | Imagem PNG (533×133 px de proporção) para usar no Outlook |
 | Comunicado | `comunicado.html` | Cabeçalho (ex.: AVISO), título, corpo do texto com negrito, vermelho, centralização e listas, e departamento. | Imagem PNG |
 | Foto do WhatsApp | `foto-whatsapp.html` | Dois modos: **Foto de pessoa** (enquadra uma foto, com arrastar e zoom, dentro do template circular da empresa) e **Só texto (setor)** (foto para WhatsApp geral de setores: fundo amarelo, círculo vermelho, texto e logo). | Imagem PNG quadrada de 1080×1080 px |
 | Saída de Equipamentos | `controle-saida.html` | Preenche nome, data, serviço e lista de equipamentos e gera o *Controle de Saída de Equipamentos/Ferramentas – Uso Externo*. | Documento A4 pronto para **imprimir** ou salvar em PDF |
@@ -46,7 +47,8 @@ Ferramenta interna da **Refrigerantes do Triângulo** para gerar materiais padro
 ## Estrutura do projeto
 
 ```
-index.html            tela: Assinatura de E-mail
+index.html            página inicial (cards dos módulos)
+assinatura-email.html tela: Assinatura de E-mail
 comunicado.html       tela: Comunicado
 foto-whatsapp.html    tela: Foto do WhatsApp
 controle-saida.html   tela: Controle de Saída de Equipamentos/Ferramentas
@@ -54,6 +56,7 @@ etiqueta-envio.html   tela: Etiqueta de Envio
 passe-portaria.html   tela: Passe de Portaria
 css/
   base.css            variáveis, header, abas, painéis, formulário, botões, toast
+  inicio.css          só da página inicial (cards dos módulos)
   assinatura.css      só da tela de assinatura
   comunicado.css      só da tela de comunicado
   foto-whatsapp.css   só da tela de foto
@@ -81,8 +84,9 @@ Cada tela tem o seu trio `.html` + `css/<tela>.css` + `js/<tela>.js`. O que é c
 
 1. Copie `comunicado.html` para `nova.html` e troque o conteúdo do `.tab-grid`.
 2. Crie `css/nova.css` e `js/nova.js`. Use as funções compartilhadas de `shared.js`, como `App.showToast` e `App.saveCanvasAsPng`.
-3. Adicione `<a class="tab-link" href="nova.html">` no `<nav>` de **todas** as páginas.
-4. Registre a tela na tabela e na estrutura deste README.
+3. Adicione `<a class="tab-link" href="nova.html">` no `<nav>` de **todas** as páginas (inclusive a inicial).
+4. Adicione um card da nova tela em `index.html` (copie um bloco `<a class="mod-card">`).
+5. Registre a tela na tabela e na estrutura deste README.
 
 ## Como trocar o template da foto do WhatsApp
 
