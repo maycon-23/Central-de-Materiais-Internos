@@ -203,23 +203,30 @@
   }
   [elColab, elData, elFim, elTiTipo, elTiSerie, elProd, elPatr, elAutoriza, elCargo].forEach(aoMudar);
 
-  // Marcar uma opção mostra o campo dela (obrigatório); desmarcar esconde (o texto digitado fica guardado)
-  function ligarOpcao(chk, opcao, detalhe, primeiroCampo){
-    function aplicar(){
-      detalhe.hidden = !chk.checked;
-      opcao.classList.toggle('is-on', chk.checked);
-    }
-    chk.addEventListener('change', function(){
-      aplicar();
-      if (chk.checked){ primeiroCampo.focus(); errItens.classList.remove('show'); }
+  // Só uma opção pode ficar escolhida (botões de rádio). A escolhida mostra o campo dela
+  // (obrigatório); as outras escondem o seu (o texto digitado nelas fica guardado).
+  var OPCOES = [
+    { chk: chkTi,   opcao: document.getElementById('opc-pp-ti'),   detalhe: document.getElementById('det-pp-ti'),   primeiro: elTiTipo },
+    { chk: chkProd, opcao: document.getElementById('opc-pp-prod'), detalhe: document.getElementById('det-pp-prod'), primeiro: elProd },
+    { chk: chkPatr, opcao: document.getElementById('opc-pp-patr'), detalhe: document.getElementById('det-pp-patr'), primeiro: elPatr }
+  ];
+
+  function sincronizarOpcoes(){
+    OPCOES.forEach(function(o){
+      o.detalhe.hidden = !o.chk.checked;
+      o.opcao.classList.toggle('is-on', o.chk.checked);
+    });
+  }
+
+  OPCOES.forEach(function(o){
+    o.chk.addEventListener('change', function(){
+      sincronizarOpcoes();
+      if (o.chk.checked){ o.primeiro.focus(); errItens.classList.remove('show'); }
       atualizarPreview();
       if (document.querySelector('.field input.invalid') || errItens.classList.contains('show')) validar(true);
     });
-    aplicar();   // o navegador pode restaurar a caixa já marcada ao recarregar a página
-  }
-  ligarOpcao(chkTi, document.getElementById('opc-pp-ti'), document.getElementById('det-pp-ti'), elTiTipo);
-  ligarOpcao(chkProd, document.getElementById('opc-pp-prod'), document.getElementById('det-pp-prod'), elProd);
-  ligarOpcao(chkPatr, document.getElementById('opc-pp-patr'), document.getElementById('det-pp-patr'), elPatr);
+  });
+  sincronizarOpcoes();   // o navegador pode restaurar a opção já escolhida ao recarregar a página
 
   // Se a data inicial passar da final, a final acompanha
   elInicio.addEventListener('input', function(){

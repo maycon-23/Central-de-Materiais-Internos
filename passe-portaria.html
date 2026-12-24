@@ -78,12 +78,12 @@
 
         <div class="pp-sep"></div>
         <div class="pp-group">O que está saindo <span class="req">*</span></div>
-        <p class="field__hint pp-hint-first">Marque o que está saindo (pode ser mais de uma opção). Ao marcar, aparece o campo para preencher, que passa a ser obrigatório. O item marcado sai com <strong>X</strong> e o texto padrão é substituído pelo que você escrever.</p>
+        <p class="field__hint pp-hint-first">Escolha <strong>uma</strong> das opções. Ao escolher, aparece o campo para preencher, que passa a ser obrigatório. O item escolhido sai com <strong>X</strong> e o texto padrão é substituído pelo que você escrever.</p>
 
-        <div class="pp-opcoes" role="group" aria-label="O que está saindo">
+        <div class="pp-opcoes" role="radiogroup" aria-label="O que está saindo">
 
           <label class="pp-opcao" id="opc-pp-ti">
-            <input type="checkbox" id="chk-pp-ti">
+            <input type="radio" name="pp-item" id="chk-pp-ti">
             <span>Equipamentos TI</span>
           </label>
           <div class="pp-detalhe" id="det-pp-ti" hidden>
@@ -100,7 +100,7 @@
           </div>
 
           <label class="pp-opcao" id="opc-pp-prod">
-            <input type="checkbox" id="chk-pp-prod">
+            <input type="radio" name="pp-item" id="chk-pp-prod">
             <span>Produtos fabricados da empresa</span>
           </label>
           <div class="pp-detalhe" id="det-pp-prod" hidden>
@@ -112,7 +112,7 @@
           </div>
 
           <label class="pp-opcao" id="opc-pp-patr">
-            <input type="checkbox" id="chk-pp-patr">
+            <input type="radio" name="pp-item" id="chk-pp-patr">
             <span>Equipamentos ou objetos de patrimônio da empresa</span>
           </label>
           <div class="pp-detalhe" id="det-pp-patr" hidden>
@@ -124,7 +124,7 @@
           </div>
 
         </div>
-        <div class="field__error" id="error-pp-itens">Marque pelo menos uma opção.</div>
+        <div class="field__error" id="error-pp-itens">Escolha uma das opções.</div>
 
         <div class="pp-sep"></div>
         <div class="pp-group">Quem autoriza (assinatura)</div>

@@ -15,7 +15,7 @@ Ferramenta interna da **Refrigerantes do Triângulo** para gerar materiais padro
 | Foto do WhatsApp | `foto-whatsapp.html` | Dois modos: **Foto de pessoa** (enquadra uma foto, com arrastar e zoom, dentro do template circular da empresa) e **Só texto (setor)** (foto para WhatsApp geral de setores: fundo amarelo, círculo vermelho, texto e logo). | Imagem PNG quadrada de 1080×1080 px |
 | Saída de Equipamentos | `controle-saida.html` | Preenche nome, data, serviço e lista de equipamentos e gera o *Controle de Saída de Equipamentos/Ferramentas – Uso Externo*. | Documento A4 pronto para **imprimir** ou salvar em PDF |
 | Etiqueta de Envio | `etiqueta-envio.html` | Monta a etiqueta para caixas enviadas a outras unidades (aviso, PARA, cidade e DE) em tamanho grande, médio, pequeno ou personalizado. O texto se ajusta sozinho ao tamanho. | Etiqueta em tamanho real para **imprimir** ou salvar em PDF |
-| Passe de Portaria | `passe-portaria.html` | Preenche colaborador, data, período da autorização (início e fim), escolhe o que está saindo (equipamentos de TI, produtos da empresa, patrimônio), preenche os campos de cada opção marcada, informa o nome e o cargo de quem autoriza e gera o *Formulário de Passe de Portaria (Permanente ou provisório)*. | Documento A4 pronto para **imprimir** ou salvar em PDF |
+| Passe de Portaria | `passe-portaria.html` | Preenche colaborador, data, período da autorização (início e fim), escolhe uma opção do que está saindo (equipamentos de TI, produtos da empresa ou patrimônio), preenche o campo dela, informa o nome e o cargo de quem autoriza e gera o *Formulário de Passe de Portaria (Permanente ou provisório)*. | Documento A4 pronto para **imprimir** ou salvar em PDF |
 
 ### Dicas de uso
 
@@ -31,7 +31,7 @@ Ferramenta interna da **Refrigerantes do Triângulo** para gerar materiais padro
 - **Passe de portaria:**
   - O nome e o cargo de quem autoriza ficam salvos no navegador e saem em dois lugares: no texto "Eu, NOME," e na assinatura.
   - O período tem os atalhos "Só hoje (provisório)" e "6 meses (permanente)". A data final nunca pode ser anterior à inicial.
-  - Em "O que está saindo" há 3 opções para marcar (Equipamentos TI, Produtos fabricados da empresa e Equipamentos ou objetos de patrimônio), podendo marcar mais de uma. Ao marcar uma opção, aparece o campo dela (em Equipamentos TI: tipo de aparelho e Nº de série), e o preenchimento é obrigatório. O item marcado sai com `( X )` e o texto padrão é substituído pelo que foi escrito; os não marcados ficam com o texto padrão e o `( )` vazio. É preciso marcar pelo menos uma opção.
+  - Em "O que está saindo" há 3 opções, e só **uma** pode ser escolhida por vez (Equipamentos TI, Produtos fabricados da empresa ou Equipamentos ou objetos de patrimônio). Ao escolher, aparece o campo dela (em Equipamentos TI: tipo de aparelho e Nº de série), e o preenchimento é obrigatório. O item escolhido sai com `( X )` e o texto padrão é substituído pelo que foi escrito; os outros ficam com o texto padrão e o `( )` vazio. É preciso escolher uma opção.
   - Na impressão, escolha papel A4, retrato, escala 100%. Se aparecerem cabeçalho e rodapé do navegador, desmarque "Cabeçalhos e rodapés".
 - **Saída de equipamentos:**
   - O nome do funcionário fica salvo no navegador; a data já vem com o dia de hoje.
