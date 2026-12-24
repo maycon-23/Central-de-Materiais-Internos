@@ -103,14 +103,3 @@ Substitua o arquivo da pasta `img/` por outro com o **mesmo nome**, de preferên
 
 - `img/logo-guarana-mineiro.png`: documento de Saída de Equipamentos.
 - `img/logo-triangulo.png`: banner amarelo do Passe de Portaria (PNG com fundo transparente).
-
-## Como atualizar o repositório
-
-```bash
-git status
-git add .
-git commit -m "Descreva a mudança"
-git push
-```
-
-Depois de publicar, use **Ctrl + F5** no navegador para não carregar arquivos antigos do cache.
