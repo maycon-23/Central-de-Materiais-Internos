@@ -1,15 +1,62 @@
 /* ============================================================
-   inicio.css — somente a página inicial (cards dos módulos)
+   inicio.css — somente a página inicial (banner e cards dos módulos)
    ============================================================ */
 
-.hero{ margin: 4px 0 28px; }
-.hero h2{ font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; color: var(--gray-900); }
-.hero p{ margin: 0; font-size: 14px; color: var(--gray-600); }
+/* ---------- Banner ---------- */
+.hero{
+  position: relative;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  margin: 0 0 34px;
+  padding: 36px 40px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #D7222D 0%, #B21B25 100%);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(178, 27, 37, .22);
+}
+/* círculos decorativos, como nas fotos do WhatsApp da empresa */
+.hero::before{
+  content:""; position:absolute; right:-60px; top:-110px;
+  width:340px; height:340px; border-radius:50%;
+  background: #FEDE21;
+}
+.hero::after{
+  content:""; position:absolute; right:250px; bottom:-90px;
+  width:170px; height:170px; border-radius:50%;
+  background: rgba(255,255,255,.10);
+}
+.hero__texto, .hero__selo{ position: relative; z-index: 1; }
+.hero__texto h2{ margin: 0 0 8px; font-size: 30px; line-height: 1.15; letter-spacing: -0.015em; color:#fff; }
+.hero__texto p{ margin: 0; max-width: 520px; font-size: 14.5px; line-height: 1.55; color: rgba(255,255,255,.9); }
+.hero__selo{
+  flex: none;
+  width: 96px; height: auto;
+  margin-right: 34px;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.18));
+}
 
-.mod-section{ margin-bottom: 32px; }
+/* ---------- Grupos de módulos (cada grupo tem a sua cor) ---------- */
+.mod-section{
+  --accent: var(--red);
+  --accent-dark: var(--red-dark);
+  --accent-soft: var(--red-soft);
+  --accent-bg: #fdf2f2;
+  margin-bottom: 34px;
+}
+.mod-section--azul{
+  --accent: #2A6DB5;
+  --accent-dark: #1F5694;
+  --accent-soft: #5B9BD5;
+  --accent-bg: #eef4fb;
+}
+
 .mod-section h3{
-  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--gray-600); margin: 0 0 12px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--gray-900); margin: 0 0 14px;
+}
+.mod-section h3::before{
+  content:""; width: 22px; height: 5px; border-radius: 3px; background: var(--accent);
 }
 
 .mod-grid{
@@ -18,28 +65,31 @@
   gap: 16px;
 }
 
+/* ---------- Cards ---------- */
 .mod-card{
   display: flex; flex-direction: column; gap: 10px;
   background: var(--paper);
   border: 1px solid var(--gray-200);
+  border-top: 4px solid var(--accent);
   border-radius: var(--radius);
   padding: 20px;
   text-decoration: none; color: inherit;
   transition: transform .12s ease, box-shadow .15s ease, border-color .15s ease;
 }
 .mod-card:hover{
-  border-color: var(--red-soft);
-  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  border-color: var(--accent-soft);
+  border-top-color: var(--accent);
+  box-shadow: 0 8px 22px rgba(0,0,0,.08);
   transform: translateY(-2px);
 }
-.mod-card:focus-visible{ outline: 2px solid var(--red-soft); outline-offset: 3px; }
+.mod-card:focus-visible{ outline: 2px solid var(--accent-soft); outline-offset: 3px; }
 
 .mod-card__icon{
-  width: 44px; height: 44px; border-radius: 10px;
-  background: #fdf2f2; color: var(--red);
+  width: 48px; height: 48px; border-radius: 12px;
+  background: var(--accent-bg); color: var(--accent);
   display: flex; align-items: center; justify-content: center;
 }
-.mod-card__icon svg{ width: 22px; height: 22px; }
+.mod-card__icon svg{ width: 24px; height: 24px; }
 
 .mod-card h4{ margin: 4px 0 0; font-size: 16px; color: var(--gray-900); }
 .mod-card p{ margin: 0; font-size: 13px; line-height: 1.5; color: var(--gray-600); }
@@ -49,9 +99,17 @@
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 .mod-tag{
-  font-size: 11px; font-weight: 600; color: var(--gray-600);
-  background: var(--gray-100); border: 1px solid var(--gray-200);
-  border-radius: 999px; padding: 4px 9px;
+  font-size: 11px; font-weight: 600; color: var(--accent-dark);
+  background: var(--accent-bg); border-radius: 999px; padding: 4px 10px;
 }
-.mod-card__go{ font-size: 13px; font-weight: 600; color: var(--red); }
-.mod-card:hover .mod-card__go{ color: var(--red-dark); }
+.mod-card__go{ font-size: 13px; font-weight: 600; color: var(--accent); }
+.mod-card:hover .mod-card__go{ color: var(--accent-dark); }
+
+/* ---------- Celular ---------- */
+@media (max-width: 700px){
+  .hero{ padding: 26px 22px; flex-direction: column; align-items: flex-start; }
+  .hero::before{ right:-90px; top:-130px; width:260px; height:260px; }
+  .hero::after{ display:none; }
+  .hero__texto h2{ font-size: 24px; }
+  .hero__selo{ width: 64px; margin: 0; align-self: flex-end; margin-top: -8px; }
+}

@@ -55,8 +55,8 @@ controle-saida.html   tela: Controle de Saída de Equipamentos/Ferramentas
 etiqueta-envio.html   tela: Etiqueta de Envio
 passe-portaria.html   tela: Passe de Portaria
 css/
-  base.css            variáveis, header, abas, painéis, formulário, botões, toast
-  inicio.css          só da página inicial (cards dos módulos)
+  base.css            variáveis e cores de destaque, header, abas, painéis, formulário, botões, toast
+  inicio.css          só da página inicial (banner e cards dos módulos)
   assinatura.css      só da tela de assinatura
   comunicado.css      só da tela de comunicado
   foto-whatsapp.css   só da tela de foto
@@ -75,18 +75,26 @@ js/
 img/
   favicon.ico, icon-192.png, apple-touch-icon.png   ícone da aba
   logo-guarana-mineiro.png                          logo do documento de saída
-  logo-triangulo.png                                selo da logo (fundo transparente) do banner do passe de portaria
+  logo-triangulo.png                                selo da logo (fundo transparente): cabeçalho de todas as telas, banner da inicial e do passe de portaria
 ```
 
 Cada tela tem o seu trio `.html` + `css/<tela>.css` + `js/<tela>.js`. O que é comum a todas fica em `base.css` e `shared.js`.
+
+## Cores e identidade visual
+
+- O cabeçalho mostra o selo da logo e uma faixa com as cores da marca (vermelho, amarelo e azul).
+- Cada grupo de módulos tem a sua cor de destaque (abas, botão principal, campos em foco e cards): **vermelho** em *Comunicação* e **azul** em *Portaria e logística*.
+- As telas azuis usam `<body class="tema-azul">`. A cor vem das variáveis `--accent`, `--accent-dark`, `--accent-soft` e `--accent-bg`, definidas em `css/base.css` (valor padrão = vermelho). Na página inicial, o segundo grupo usa a classe `mod-section--azul`.
+- **Erros e campos obrigatórios continuam sempre em vermelho** (`--red`), em qualquer tela.
 
 ## Como criar uma nova tela
 
 1. Copie `comunicado.html` para `nova.html` e troque o conteúdo do `.tab-grid`.
 2. Crie `css/nova.css` e `js/nova.js`. Use as funções compartilhadas de `shared.js`, como `App.showToast` e `App.saveCanvasAsPng`.
-3. Adicione `<a class="tab-link" href="nova.html">` no `<nav>` de **todas** as páginas (inclusive a inicial).
-4. Adicione um card da nova tela em `index.html` (copie um bloco `<a class="mod-card">`).
-5. Registre a tela na tabela e na estrutura deste README.
+3. Adicione `<a class="tab-link" href="nova.html">` no `<nav>` de **todas** as páginas, menos a inicial (que não tem menu).
+4. Adicione um card da nova tela em `index.html`, dentro do grupo certo (copie um bloco `<a class="mod-card">`).
+5. Se a tela for de portaria ou logística, use `<body class="tema-azul">`.
+6. Registre a tela na tabela e na estrutura deste README.
 
 ## Como trocar o template da foto do WhatsApp
 
@@ -103,3 +111,14 @@ Substitua o arquivo da pasta `img/` por outro com o **mesmo nome**, de preferên
 
 - `img/logo-guarana-mineiro.png`: documento de Saída de Equipamentos.
 - `img/logo-triangulo.png`: banner amarelo do Passe de Portaria (PNG com fundo transparente).
+
+## Como atualizar o repositório
+
+```bash
+git status
+git add .
+git commit -m "Descreva a mudança"
+git push
+```
+
+Depois de publicar, use **Ctrl + F5** no navegador para não carregar arquivos antigos do cache.

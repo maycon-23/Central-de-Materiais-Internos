@@ -8,7 +8,7 @@
   width:100%; padding:10px 12px; border:1px solid var(--gray-200); border-radius:8px;
   font-size:14px; font-family:var(--font-ui); color:var(--gray-900); background:var(--gray-100);
 }
-.field select:focus{ outline:none; border-color:var(--red-soft); background:var(--paper); }
+.field select:focus{ outline:none; border-color:var(--accent-soft); background:var(--paper); }
 
 .etq-sep{ height:1px; background:var(--gray-200); margin:4px 0 18px; }
 
@@ -18,11 +18,11 @@
 .etq-opt{ margin-bottom:16px; }
 .etq-opt label{ display:flex; justify-content:space-between; font-size:12.5px; font-weight:600; color:var(--gray-900); margin-bottom:6px; }
 .etq-opt output{ color:var(--gray-600); font-weight:600; }
-.etq-opt input[type=range]{ width:100%; accent-color:var(--red); }
+.etq-opt input[type=range]{ width:100%; accent-color:var(--accent); }
 .etq-opt .field__hint{ font-size:11.5px; color:var(--gray-400); margin:6px 0 0; }
 
 .etq-check{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--gray-900); cursor:pointer; }
-.etq-check input{ width:16px; height:16px; accent-color:var(--red); }
+.etq-check input{ width:16px; height:16px; accent-color:var(--accent); }
 
 /* ---------- Pré-visualização ---------- */
 .preview-shell--etq{ display:block; padding:16px; overflow:hidden; }

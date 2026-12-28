@@ -26,8 +26,8 @@
   transition:border-color .15s, background .15s;
 }
 .pp-opcao:hover{ border-color:var(--gray-400); }
-.pp-opcao input{ width:16px; height:16px; margin:0; flex:none; accent-color:var(--red); cursor:pointer; }
-.pp-opcao.is-on{ background:#fdf2f2; border-color:var(--red-soft); }
+.pp-opcao input{ width:16px; height:16px; margin:0; flex:none; accent-color:var(--accent); cursor:pointer; }
+.pp-opcao.is-on{ background:var(--accent-bg); border-color:var(--accent-soft); }
 .pp-detalhe{ padding:6px 2px 0 26px; }
 .pp-detalhe .field{ margin-bottom:12px; }
 .pp-group .req{ color:var(--red); }

@@ -19,6 +19,19 @@
   --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-sig: Arial, Helvetica, sans-serif;
   --radius: 10px;
+
+  /* Cor de destaque da tela (abas, botão principal, foco). Erros e obrigatórios seguem em --red. */
+  --accent: var(--red);
+  --accent-dark: var(--red-dark);
+  --accent-soft: var(--red-soft);
+  --accent-bg: #fdf2f2;
+}
+/* Telas de portaria e logística usam o azul da marca */
+body.tema-azul{
+  --accent: #2A6DB5;
+  --accent-dark: #1F5694;
+  --accent-soft: #5B9BD5;
+  --accent-bg: #eef4fb;
 }
 
 *{ box-sizing: border-box; }
@@ -34,9 +47,17 @@ body{
 
 /* ---------- Header ---------- */
 .app-header{
+  position: relative;
   background: var(--paper);
-  border-bottom: 3px solid var(--red);
-  padding: 22px 24px 20px;
+  padding: 20px 24px 22px;
+}
+/* faixa com as cores da marca (vermelho, amarelo e azul) */
+.app-header::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height:5px;
+  background: linear-gradient(90deg, var(--red) 0 34%, #FEDE21 34% 67%, #2A6DB5 67% 100%);
 }
 
 .app-header__inner{
@@ -49,11 +70,11 @@ body{
 }
 
 .app-header__mark{
-  width:6px;
-  align-self:stretch;
-  background: linear-gradient(var(--red), var(--yellow-accent), var(--blue-accent));
-  border-radius:4px;
-  min-height:44px;
+  /* selo da logo da empresa */
+  width:44px;
+  height:62px;
+  flex:none;
+  background: url("../img/logo-triangulo.png") center / contain no-repeat;
 }
 
 .app-header h1{
@@ -134,8 +155,8 @@ main{
 }
 .tab-link:hover{ color: var(--gray-900); }
 .tab-link.active{
-  color: var(--red);
-  border-bottom-color: var(--red);
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 .panel{
@@ -184,7 +205,7 @@ main{
 
 .field input:focus{
   outline:none;
-  border-color: var(--red-soft);
+  border-color: var(--accent-soft);
   background: var(--paper);
 }
 
@@ -241,12 +262,12 @@ main{
 .btn:disabled{ opacity:.45; cursor:not-allowed; }
 
 .btn-primary{
-  background: var(--red);
+  background: var(--accent);
   color:#fff;
-  box-shadow: 0 1px 2px rgba(200,38,43,.25);
+  box-shadow: 0 1px 2px rgba(0,0,0,.2);
 }
 
-.btn-primary:hover:not(:disabled){ background: var(--red-dark); }
+.btn-primary:hover:not(:disabled){ background: var(--accent-dark); }
 
 .btn-secondary{
   background: var(--paper);
