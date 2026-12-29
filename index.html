@@ -12,6 +12,20 @@
 </head>
 <body>
 
+  <!-- Selo da logo, reaproveitado nas miniaturas dos cards -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="th-selo" viewBox="0 0 20 28">
+        <rect x="0.5" y="0.5" width="19" height="27" rx="4" fill="#fff" stroke="#b9b4ac"/>
+        <rect x="2" y="2" width="16" height="24" rx="3" fill="#FEDE21"/>
+        <path d="M4.5 15 L6.2 6.5 H9 L10.8 15 Z" fill="#fff" stroke="#3a3a9a" stroke-width=".7"/>
+        <path d="M9.5 15 L11 4.5 H15 L16 15 Z" fill="#fff" stroke="#3a3a9a" stroke-width=".7"/>
+        <rect x="3.5" y="17.5" width="13" height="3.2" rx=".8" fill="#D7222D"/>
+        <rect x="5" y="22" width="10" height="1.8" rx=".8" fill="#D7222D"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <!-- ============ Header component ============ -->
   <header class="app-header">
     <div class="app-header__inner">
@@ -39,39 +53,74 @@
       <div class="mod-grid">
 
         <a class="mod-card" href="assinatura-email.html">
-          <span class="mod-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 7l-10 6L2 7"></path></svg>
-          </span>
-          <h4>Assinatura de E-mail</h4>
-          <p>Monte a assinatura do Outlook com os seus dados e o logo da empresa.</p>
-          <span class="mod-card__foot">
-            <span class="mod-tag">Imagem PNG</span>
-            <span class="mod-card__go">Abrir →</span>
-          </span>
+          <div class="mod-thumb" aria-hidden="true">
+            <svg viewBox="0 0 200 128" focusable="false">
+              <rect class="th-paper" x="26" y="20" width="148" height="88" rx="6"/>
+              <path class="th-line" d="M26 32V26a6 6 0 0 1 6-6h136a6 6 0 0 1 6 6v6z"/>
+              <circle cx="36" cy="26" r="2" fill="#fff"/><circle cx="44" cy="26" r="2" fill="#fff"/><circle cx="52" cy="26" r="2" fill="#fff"/>
+              <use href="#th-selo" x="40" y="46" width="22" height="31"/>
+              <rect class="th-red" x="72" y="48" width="78" height="9" rx="2"/>
+              <rect class="th-red" x="72" y="62" width="52" height="5" rx="2" opacity=".65"/>
+              <circle class="th-yel" cx="76" cy="82" r="4"/>
+              <rect class="th-red" x="84" y="80" width="26" height="4" rx="2" opacity=".55"/>
+              <rect class="th-yel" x="118" y="78" width="9" height="7" rx="1"/>
+              <rect class="th-red" x="130" y="80" width="30" height="4" rx="2" opacity=".55"/>
+            </svg>
+          </div>
+          <div class="mod-card__body">
+            <h4>Assinatura de E-mail</h4>
+            <p>Monte a assinatura do Outlook com os seus dados e o logo da empresa.</p>
+            <span class="mod-card__foot">
+              <span class="mod-tag">Imagem PNG</span>
+              <span class="mod-card__go">Abrir →</span>
+            </span>
+          </div>
         </a>
 
         <a class="mod-card" href="comunicado.html">
-          <span class="mod-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
-          </span>
-          <h4>Comunicado</h4>
-          <p>Crie avisos e comunicados internos com título, texto formatado e departamento.</p>
-          <span class="mod-card__foot">
-            <span class="mod-tag">Imagem PNG</span>
-            <span class="mod-card__go">Abrir →</span>
-          </span>
+          <div class="mod-thumb" aria-hidden="true">
+            <svg viewBox="0 0 200 128" focusable="false">
+              <rect class="th-paper" x="64" y="10" width="72" height="110" rx="4"/>
+              <path class="th-yel" d="M64 26V14a4 4 0 0 1 4-4h64a4 4 0 0 1 4 4v12z"/>
+              <rect class="th-red" x="70" y="15" width="22" height="5" rx="1.5"/>
+              <use href="#th-selo" x="119" y="11" width="10" height="14"/>
+              <rect class="th-red" x="82" y="37" width="36" height="5" rx="1.5"/>
+              <rect class="th-line" x="72" y="52" width="56" height="3" rx="1.5"/>
+              <rect class="th-line" x="72" y="60" width="56" height="3" rx="1.5"/>
+              <rect class="th-line" x="72" y="68" width="48" height="3" rx="1.5"/>
+              <rect class="th-line" x="72" y="76" width="56" height="3" rx="1.5"/>
+              <rect class="th-line" x="72" y="84" width="40" height="3" rx="1.5"/>
+              <rect class="th-red" x="72" y="100" width="56" height="1.2"/>
+              <rect class="th-red" x="86" y="106" width="28" height="4" rx="1.5"/>
+            </svg>
+          </div>
+          <div class="mod-card__body">
+            <h4>Comunicado</h4>
+            <p>Crie avisos e comunicados internos com título, texto formatado e departamento.</p>
+            <span class="mod-card__foot">
+              <span class="mod-tag">Imagem PNG</span>
+              <span class="mod-card__go">Abrir →</span>
+            </span>
+          </div>
         </a>
 
         <a class="mod-card" href="foto-whatsapp.html">
-          <span class="mod-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-          </span>
-          <h4>Foto do WhatsApp</h4>
-          <p>Foto de perfil no padrão da empresa: foto de pessoa ou só texto para o WhatsApp do setor.</p>
-          <span class="mod-card__foot">
-            <span class="mod-tag">Imagem PNG</span>
-            <span class="mod-card__go">Abrir →</span>
-          </span>
+          <div class="mod-thumb" aria-hidden="true">
+            <svg viewBox="0 0 200 128" focusable="false">
+              <rect class="th-yel" x="46" y="10" width="108" height="108" rx="4"/>
+              <circle class="th-red2" cx="100" cy="64" r="46"/>
+              <rect class="th-yel" x="68" y="52" width="64" height="10" rx="2"/>
+              <use href="#th-selo" x="90" y="80" width="20" height="28"/>
+            </svg>
+          </div>
+          <div class="mod-card__body">
+            <h4>Foto do WhatsApp</h4>
+            <p>Foto de perfil no padrão da empresa: foto de pessoa ou só texto para o WhatsApp do setor.</p>
+            <span class="mod-card__foot">
+              <span class="mod-tag">Imagem PNG</span>
+              <span class="mod-card__go">Abrir →</span>
+            </span>
+          </div>
         </a>
 
       </div>
@@ -82,39 +131,83 @@
       <div class="mod-grid">
 
         <a class="mod-card" href="controle-saida.html">
-          <span class="mod-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1"></rect><line x1="9" y1="12" x2="15" y2="12"></line><line x1="9" y1="16" x2="15" y2="16"></line></svg>
-          </span>
-          <h4>Saída de Equipamentos</h4>
-          <p>Controle de saída de equipamentos e ferramentas para uso externo.</p>
-          <span class="mod-card__foot">
-            <span class="mod-tag">Imprimir / PDF</span>
-            <span class="mod-card__go">Abrir →</span>
-          </span>
+          <div class="mod-thumb" aria-hidden="true">
+            <svg viewBox="0 0 200 128" focusable="false">
+              <rect class="th-paper" x="52" y="8" width="96" height="112" rx="4"/>
+              <rect x="58" y="14" width="84" height="16" fill="none" stroke="#b9b4ac"/>
+              <use href="#th-selo" x="62" y="16" width="9" height="12.6"/>
+              <rect class="th-dark" x="78" y="18" width="52" height="3" rx="1"/>
+              <rect class="th-dark" x="86" y="24" width="36" height="3" rx="1"/>
+              <rect class="th-line" x="58" y="37" width="84" height="3" rx="1.5"/>
+              <rect class="th-line" x="58" y="44" width="66" height="3" rx="1.5"/>
+              <rect class="th-acc" x="58" y="52" width="84" height="8" opacity=".25"/>
+              <rect x="58" y="52" width="84" height="44" fill="none" stroke="#8d8880"/>
+              <path d="M58 60H142M58 68H142M58 76H142M58 84H142M70 52V96M112 52V96M126 52V96" stroke="#b9b4ac" stroke-width=".8" fill="none"/>
+              <rect class="th-dark" x="74" y="62.5" width="22" height="2.5" rx="1"/>
+              <rect class="th-line" x="62" y="106" width="50" height="1.5"/>
+              <rect class="th-line" x="62" y="113" width="40" height="1.5"/>
+            </svg>
+          </div>
+          <div class="mod-card__body">
+            <h4>Saída de Equipamentos</h4>
+            <p>Controle de saída de equipamentos e ferramentas para uso externo.</p>
+            <span class="mod-card__foot">
+              <span class="mod-tag">Imprimir / PDF</span>
+              <span class="mod-card__go">Abrir →</span>
+            </span>
+          </div>
         </a>
 
         <a class="mod-card" href="passe-portaria.html">
-          <span class="mod-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
-          </span>
-          <h4>Passe de Portaria</h4>
-          <p>Autorização para sair e entrar na empresa com equipamentos ou produtos.</p>
-          <span class="mod-card__foot">
-            <span class="mod-tag">Imprimir / PDF</span>
-            <span class="mod-card__go">Abrir →</span>
-          </span>
+          <div class="mod-thumb" aria-hidden="true">
+            <svg viewBox="0 0 200 128" focusable="false">
+              <rect class="th-paper" x="56" y="8" width="88" height="112" rx="4"/>
+              <path class="th-yel" d="M56 24V12a4 4 0 0 1 4-4h80a4 4 0 0 1 4 4v12z"/>
+              <rect class="th-dark" x="76" y="14" width="36" height="3" rx="1"/>
+              <use href="#th-selo" x="128" y="9" width="10" height="14"/>
+              <rect class="th-dark" x="62" y="32" width="70" height="5" rx="1.5"/>
+              <rect x="62" y="42" width="76" height="8" fill="none" stroke="#7a756e"/>
+              <rect x="112" y="42" width="1" height="8" fill="#7a756e"/>
+              <rect class="th-line" x="62" y="58" width="76" height="3" rx="1.5"/>
+              <rect class="th-line" x="62" y="65" width="58" height="3" rx="1.5"/>
+              <rect class="th-acc" x="62" y="74" width="6" height="6" rx="1"/>
+              <rect class="th-line" x="72" y="75.5" width="58" height="3" rx="1.5"/>
+              <rect x="62.5" y="84.5" width="5" height="5" fill="none" stroke="#7a756e"/>
+              <rect class="th-line" x="72" y="86" width="52" height="3" rx="1.5"/>
+              <rect x="62.5" y="94.5" width="5" height="5" fill="none" stroke="#7a756e"/>
+              <rect class="th-line" x="72" y="96" width="62" height="3" rx="1.5"/>
+              <rect class="th-dark" x="62" y="108" width="30" height="1.2"/>
+              <rect class="th-line" x="62" y="112" width="24" height="2" rx="1"/>
+            </svg>
+          </div>
+          <div class="mod-card__body">
+            <h4>Passe de Portaria</h4>
+            <p>Autorização para sair e entrar na empresa com equipamentos ou produtos.</p>
+            <span class="mod-card__foot">
+              <span class="mod-tag">Imprimir / PDF</span>
+              <span class="mod-card__go">Abrir →</span>
+            </span>
+          </div>
         </a>
 
         <a class="mod-card" href="etiqueta-envio.html">
-          <span class="mod-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-          </span>
-          <h4>Etiqueta de Envio</h4>
-          <p>Etiqueta para caixas enviadas às unidades, em vários tamanhos.</p>
-          <span class="mod-card__foot">
-            <span class="mod-tag">Imprimir / PDF</span>
-            <span class="mod-card__go">Abrir →</span>
-          </span>
+          <div class="mod-thumb" aria-hidden="true">
+            <svg viewBox="0 0 200 128" focusable="false">
+              <rect x="26" y="22" width="148" height="84" fill="#fff" stroke="#8d8880" stroke-dasharray="4 3"/>
+              <rect class="th-dark" x="58" y="34" width="84" height="9" rx="2"/>
+              <rect class="th-dark" x="44" y="50" width="112" height="9" rx="2"/>
+              <rect class="th-dark" x="68" y="66" width="64" height="9" rx="2"/>
+              <rect class="th-dark" x="62" y="82" width="76" height="9" rx="2"/>
+            </svg>
+          </div>
+          <div class="mod-card__body">
+            <h4>Etiqueta de Envio</h4>
+            <p>Etiqueta para caixas enviadas às unidades, em vários tamanhos.</p>
+            <span class="mod-card__foot">
+              <span class="mod-tag">Imprimir / PDF</span>
+              <span class="mod-card__go">Abrir →</span>
+            </span>
+          </div>
         </a>
 
       </div>

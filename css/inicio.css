@@ -67,12 +67,12 @@
 
 /* ---------- Cards ---------- */
 .mod-card{
-  display: flex; flex-direction: column; gap: 10px;
+  display: flex; flex-direction: column;
   background: var(--paper);
   border: 1px solid var(--gray-200);
   border-top: 4px solid var(--accent);
   border-radius: var(--radius);
-  padding: 20px;
+  overflow: hidden;
   text-decoration: none; color: inherit;
   transition: transform .12s ease, box-shadow .15s ease, border-color .15s ease;
 }
@@ -84,14 +84,37 @@
 }
 .mod-card:focus-visible{ outline: 2px solid var(--accent-soft); outline-offset: 3px; }
 
-.mod-card__icon{
-  width: 48px; height: 48px; border-radius: 12px;
-  background: var(--accent-bg); color: var(--accent);
+/* miniatura do que o módulo gera */
+.mod-thumb{
+  height: 156px;
   display: flex; align-items: center; justify-content: center;
+  background-color: var(--accent-bg);
+  background-image: radial-gradient(rgba(0,0,0,.07) 1px, transparent 1px);
+  background-size: 12px 12px;
+  border-bottom: 1px solid var(--gray-200);
 }
-.mod-card__icon svg{ width: 24px; height: 24px; }
+.mod-thumb svg{
+  height: 132px; width: auto; max-width: 100%;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.14));
+  transition: transform .15s ease;
+}
+.mod-card:hover .mod-thumb svg{ transform: scale(1.04); }
 
-.mod-card h4{ margin: 4px 0 0; font-size: 16px; color: var(--gray-900); }
+/* cores usadas nas miniaturas */
+.th-paper{ fill:#fff; stroke:#e1ddd7; stroke-width:1; }
+.th-line{ fill:#d5d1cb; }
+.th-dark{ fill:#33302e; }
+.th-red{ fill:#D7222D; }
+.th-red2{ fill:#CE0034; }
+.th-yel{ fill:#FEDE21; }
+.th-acc{ fill: var(--accent); }
+
+.mod-card__body{
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 18px 20px 20px;
+  flex: 1;
+}
+.mod-card h4{ margin: 0; font-size: 16px; color: var(--gray-900); }
 .mod-card p{ margin: 0; font-size: 13px; line-height: 1.5; color: var(--gray-600); }
 
 .mod-card__foot{
