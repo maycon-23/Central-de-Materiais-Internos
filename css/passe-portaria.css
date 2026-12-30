@@ -35,15 +35,19 @@
 .field__hint strong{ color:var(--gray-600); }
 
 /* ---------- Pré-visualização: escala do documento ---------- */
-.preview-shell--pp{ display:block; padding:16px; overflow:hidden; }
-#pp-scale-outer{ width:100%; position:relative; overflow:hidden; }
+.preview-shell--pp{ display:block; padding:22px; overflow:hidden; }
+/* Na tela o documento aparece dentro da folha A4 inteira (21 cm), com as margens do papel.
+   O JavaScript calcula a escala a partir da largura útil (17,1 cm); por isso esta caixa tem 17,1/21
+   da largura disponível e deixa a folha, que é mais larga, aparecer inteira (overflow visível). */
+#pp-scale-outer{ width:calc(100% * 17.1 / 21); position:relative; overflow:visible; }
 
 /* ---------- Documento (largura útil de 17,1 cm: A4 com margens de ~2 cm, como no modelo em Word) ---------- */
 .pp{
-  width:17.1cm; background:#fff; color:#000;
+  /* tela: folha A4 (21 cm) com margens de ~2 cm; o conteúdo continua com 17,1 cm de largura */
+  width:21cm; background:#fff; color:#000;
   font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:18.67px; /* 14 pt */
   line-height:0.9cm;
-  padding:0 0 1cm; transform-origin: top left;
+  padding:1.31cm 1.95cm 1cm; transform-origin: top left;
 }
 .pp :where(p, div){ margin:0; }
 
@@ -82,6 +86,7 @@
   .tab-grid > .panel:last-child{ border:none; padding:0; border-radius:0; box-shadow:none; }
   .preview-shell--pp{ border:none; padding:0; background:none; overflow:visible; }
   #pp-scale-outer{ width:auto !important; height:auto !important; overflow:visible; }
-  .pp{ transform:none !important; margin:0 auto; padding-bottom:0; }
+  /* impressão: a margem do papel vem da própria folha, então o documento volta a ter só a área útil */
+  .pp{ transform:none !important; width:17.1cm; margin:0 auto; padding:0; }
   *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 }
