@@ -48,6 +48,7 @@
   font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:18.67px; /* 14 pt */
   line-height:0.9cm;
   padding:1.31cm 1.95cm 1cm; transform-origin: top left;
+  min-height:29.7cm;   /* altura de uma folha A4 inteira (a folha só cresce se o texto passar disso) */
 }
 .pp :where(p, div){ margin:0; }
 
@@ -87,6 +88,6 @@
   .preview-shell--pp{ border:none; padding:0; background:none; overflow:visible; }
   #pp-scale-outer{ width:auto !important; height:auto !important; overflow:visible; }
   /* impressão: a margem do papel vem da própria folha, então o documento volta a ter só a área útil */
-  .pp{ transform:none !important; width:17.1cm; margin:0 auto; padding:0; }
+  .pp{ transform:none !important; width:17.1cm; min-height:0; margin:0 auto; padding:0; }
   *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 }
